@@ -1,0 +1,1689 @@
+/* =========================================================
+   PREM'S DENTAL CARE — TREATMENT.CSS (COMPLETE & CLEAN)
+   Depends on: app.css (Reset, Variables, Buttons,
+               Top Bar, Navbar & Site Footer)
+   ========================================================= */
+
+:root {
+  --purple-dark: #1e1b4b;
+  --pink-glow: #ff9ce9;
+  --bg-lilac: #faf6fb;
+  --bg-blush: #fff5f7;
+  --text-dark: #0f172a;
+  --text-body: #475569;
+  --shadow-soft: 0 8px 24px rgba(173, 86, 196, 0.08);
+  --shadow-hover: 0 18px 38px rgba(173, 86, 196, 0.18);
+}
+
+/* =========================================================
+   1. UNIFIED CONTAINER: 50PX LEFT & RIGHT SPACE (ENTIRE PAGE)
+   ========================================================= */
+.hero-img-banner .container,
+.health-care-card-section .container,
+.section .container,
+section .container,
+.pdc-section .container,
+.pdc-container {
+  width: 100%;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 50px;
+  padding-right: 50px;
+  box-sizing: border-box;
+}
+
+.section,
+section,
+.pdc-section {
+  padding: 64px 0;
+  overflow-x: hidden;
+}
+
+.section-header,
+.pdc-section-header {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 40px;
+}
+
+.section-tag {
+  display: inline-block;
+  color: var(--purple-mid);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.section h2,
+section h2 {
+  font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+  font-weight: 800;
+  color: #ad1457;
+  line-height: 1.25;
+  margin: 0 0 14px;
+}
+
+
+/* =========================================================
+   2. HERO BANNER WITH OVERLAID TEXT
+   ========================================================= */
+/* ==========================================================================
+   HERO IMAGE BANNER (OUR TREATMENTS / CONTACT US STYLE — CLEANED)
+   ========================================================================== */
+@keyframes heroTextRise {
+  0% {
+    opacity: 0;
+    transform: translateY(42px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-img-banner {
+  position: relative;
+  width: 100%;
+  height: 390px;
+  overflow: hidden;
+  background-color: var(--bg-lilac, #faf6fb);
+  border-bottom: 1.5px solid var(--peach-border, #ffc2ba);
+}
+
+.hero-banner-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  display: block;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-banner-overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(
+    90deg,
+    rgba(250, 246, 251, 0.96) 0%,
+    rgba(250, 246, 251, 0.85) 48%,
+    rgba(250, 246, 251, 0.15) 68%,
+    rgba(250, 246, 251, 0) 80%
+  );
+}
+
+.hero-banner-text {
+  width: 100%;
+  max-width: 580px;
+  margin-left: 8%;
+  padding: 0 16px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.hero-banner-text h1 {
+  font-size: clamp(1.9rem, 4vw, 3.3rem);
+  font-weight: 800;
+  color: #ad1457;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  margin: 0 0 14px;
+  overflow-wrap: break-word;
+  animation: heroTextRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both !important;
+}
+
+.hero-banner-sub {
+  font-size: clamp(0.9rem, 1.25vw, 1.05rem);
+  font-weight: 500;
+  color: #4c1d95;
+  line-height: 1.6;
+  margin: 0;
+  overflow-wrap: break-word;
+  animation: heroTextRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both !important;
+}
+
+/* Responsive Tablet & Mobile */
+@media (max-width: 991.98px) {
+  .hero-img-banner {
+    height: auto;
+    min-height: 320px;
+  }
+  .hero-banner-overlay {
+    padding: 48px 24px;
+    justify-content: center;
+    background: rgba(250, 246, 251, 0.9);
+  }
+  .hero-banner-text {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-img-banner {
+    min-height: 270px;
+  }
+  .hero-banner-overlay {
+    padding: 36px 16px;
+  }
+}
+
+
+/* =========================================================
+   3. SCOPED NEON SHIMMER BANNER (SEAMLESS GRADIENT WRAP)
+   ========================================================= */
+section.spark-banner-strip,
+.spark-banner-strip {
+  position: relative;
+  width: 100%;
+  height: 96px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  background: linear-gradient(135deg, #4c1d95 0%, #3b0764 55%, #ad1457 100%);
+  border-bottom: 1.5px solid #ffc2ba;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+}
+
+.spark-banner-strip .text-effect-wrapper,
+.spark-banner-strip .text {
+  position: relative;
+}
+
+.spark-banner-strip .text-effect-wrapper {
+  --spotlight-color: #ffffff;
+  background: transparent;
+  overflow: hidden;
+  padding: 6px 24px;
+}
+
+.spark-banner-strip .text-effect-wrapper::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -100%;
+  inset-inline-start: -100%;
+  inset-inline-end: 0;
+  inset-block-end: 0;
+  pointer-events: none;
+  animation: neonShimmer 5s infinite linear;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.85), transparent 25%) 0 0 / 25% 25%,
+    radial-gradient(circle, rgba(255, 194, 186, 0.6), transparent 25%) 50% 50% / 12.5% 12.5%;
+  mix-blend-mode: overlay;
+  z-index: 3;
+}
+
+@keyframes neonShimmer {
+  100% {
+    transform: translate3d(50%, 50%, 0);
+  }
+}
+
+.spark-banner-strip .text {
+  font-size: clamp(1.35rem, 3.2vw, 2.45rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.1;
+  margin: 0;
+  color: #ffffff;
+  text-shadow:
+    0 0 6px rgba(255, 255, 255, 0.75),
+    0 0 14px #ff2a85,
+    0 0 28px #ff8da1,
+    0 0 42px #c084fc;
+}
+
+/* =========================================================
+   4. UNIVERSAL CARD ANIMATIONS (SCROLL-REVEAL, SHINE & LIFT)
+   ========================================================= */
+@keyframes cardFadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Scroll-Reveal States (Linked to treatment.js) */
+html.js-reveal .reveal-up {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+html.js-reveal .reveal-left {
+  opacity: 0;
+  transform: translateX(48px);
+}
+
+.reveal-up,
+.reveal-left {
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+  will-change: opacity, transform;
+}
+
+html.js-reveal .reveal-up.is-visible,
+html.js-reveal .reveal-left.is-visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Instant Hover Response After Entrance */
+.step-card.is-visible:hover,
+.treatment-row.is-visible:hover,
+.grid-8 .card.is-visible:hover,
+section[aria-labelledby="treatment-faq-heading"] details.is-visible:hover {
+  transition-delay: 0s !important;
+}
+
+/* =========================================================
+   5. INTRO CARD (ADVANCED PAINLESS DENTAL TREATMENTS)
+   ========================================================= */
+.health-care-card-section {
+  width: 100%;
+  background-color: var(--bg-lilac);
+  padding: 56px 0;
+  overflow: hidden;
+}
+
+.health-care-card-box {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: stretch;
+  background-color: var(--white);
+  border: 1.5px solid var(--peach-border);
+  border-radius: 26px;
+  padding: 40px 44px;
+  box-shadow: 0 12px 34px rgba(173, 86, 196, 0.08);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.health-care-card-box:hover {
+  transform: translateY(-5px);
+  border-color: var(--purple-mid);
+  box-shadow: var(--shadow-hover);
+}
+
+.health-care-card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.health-care-pill {
+  display: inline-block;
+  width: fit-content;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background-color: var(--purple-deep);
+  color: var(--white);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+
+.health-care-card-content h1,
+.health-care-card-content h2 {
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  font-weight: 800;
+  color: #ad1457;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+}
+
+.health-care-card-content p {
+  font-size: 0.96rem;
+  color: var(--text-body);
+  line-height: 1.6;
+  text-align: justify;
+  text-justify: inter-word;
+  margin: 0 0 12px;
+}
+
+.health-care-card-content p:last-of-type {
+  margin-bottom: 0;
+}
+
+.health-care-card-content p strong {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.health-care-card-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: var(--white);
+  border: 3px solid var(--white);
+  box-shadow: 0 14px 32px rgba(173, 86, 196, 0.14);
+}
+
+.health-care-card-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.health-care-card-box:hover .health-care-card-media img {
+  transform: scale(1.04);
+}
+
+/* =========================================================
+   6. MODERN 4-STAGE PAINLESS CLINICAL WORKFLOW (.grid-4)
+   ========================================================= */
+.section:has(.grid-4) {
+  background: linear-gradient(135deg, #ffeef3 0%, #fff4f7 50%, #ffe6ee 100%);
+  border-top: 1px solid #ffc2ba;
+  border-bottom: 1px solid #ffc2ba;
+}
+
+.section:has(.grid-4) .section-tag,
+.section:has(.grid-4) span.section-tag {
+  display: block;
+  text-align: center;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #4c1d95;
+  margin-bottom: 8px;
+}
+
+.section:has(.grid-4) h2 {
+  display: block;
+  text-align: center;
+  font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+  color: #ad1457;
+  margin-bottom: 14px;
+}
+
+.grid-4 {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+  counter-reset: workflow-step;
+}
+
+.grid-4::before {
+  content: "";
+  position: absolute;
+  top: 46px;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: linear-gradient(90deg, #ffc2ba 0%, #ad56c4 50%, #ff8da1 100%);
+  opacity: 0.45;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.step-card {
+  position: relative;
+  z-index: 1;
+counter-increment: workflow-step;
+display: flex;
+flex-direction: column;
+background: linear-gradient(180deg, #ffffff 0%, #fdf8fe 100%);
+border: 1.5px solid var(--peach-border);
+border-radius: 20px;
+padding: 28px 24px;
+box-shadow: 0 10px 28px rgba(76, 29, 149, 0.06);
+overflow: hidden;
+transition:
+transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+box-shadow 0.35s ease,
+border-color 0.35s ease;
+}
+.step-card::after {
+content: "";
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+height: 4px;
+background: linear-gradient(90deg, #4c1d95 0%, #ad56c4 55%, #ff8da1 100%);
+transform: scaleX(0.35);
+transform-origin: left;
+transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.step-card::before {
+content: "0" counter(workflow-step);
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 46px;
+height: 46px;
+border-radius: 14px;
+background: linear-gradient(135deg, #4c1d95 0%, #ad1457 100%);
+color: #ffffff;
+font-size: 1rem;
+font-weight: 800;
+letter-spacing: 0.04em;
+margin-bottom: 18px;
+box-shadow: 0 6px 16px rgba(173, 20, 87, 0.24);
+transition:
+transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+background 0.35s ease,
+color 0.35s ease;
+}
+.step-card:hover {
+transform: translateY(-8px);
+border-color: var(--purple-mid);
+box-shadow: var(--shadow-hover);
+}
+.step-card:hover::after {
+transform: scaleX(1);
+}
+.step-card:hover::before {
+transform: scale(1.08) rotate(-4deg);
+background: linear-gradient(135deg, #ad56c4 0%, #ff8da1 100%);
+color: #0f172a;
+}
+.step-card h3 {
+font-size: 1.14rem;
+font-weight: 800;
+color: #4c1d95;
+line-height: 1.3;
+margin: 0 0 10px;
+text-align: center;
+}
+  .step-card p {
+    text-align: justify !important;
+    text-justify: inter-word;
+  }
+
+/* =========================================================
+7. CLINICAL PROCEDURES — 2-COLUMN SPLIT CARD FORMAT
+========================================================= */
+.section.bg-light {
+background-color: var(--bg-lilac);
+}
+.section.bg-light .section-tag,
+.section.bg-light span.section-tag {
+display: block;
+text-align: center;
+color: #ad1457;
+font-size: 0.98rem;
+}
+.section.bg-light h2 {
+display: block;
+text-align: center;
+color: #4c1d95;
+}
+.treatment-list {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 28px;
+margin-top: 36px;
+}
+.treatment-row {
+position: relative;
+overflow: hidden;
+display: grid;
+grid-template-columns: 1.15fr 0.85fr;
+grid-template-rows: auto 1fr auto;
+column-gap: 24px;
+row-gap: 18px;
+align-items: start;
+background: linear-gradient(145deg, #ffffff 0%, #f6ebfa 55%, #ffeef3 100%);
+border: 2px solid #f5b8d1;
+border-radius: 26px;
+padding: 28px;
+box-shadow: 0 12px 30px rgba(76, 29, 149, 0.08);
+transition:
+transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+box-shadow 0.35s ease,
+border-color 0.35s ease;
+}
+.treatment-row:hover {
+transform: translateY(-7px);
+border-color: var(--purple-mid);
+box-shadow: var(--shadow-hover);
+}
+.treatment-body {
+display: contents;
+}
+/* Full-width top pill bar so both badges sit side-by-side cleanly */
+.treatment-row .treatment-meta {
+grid-column: 1 / -1;
+display: flex;
+flex-direction: row;
+flex-wrap: nowrap;
+align-items: center;
+justify-content: flex-start;
+gap: 10px;
+width: 100%;
+margin-bottom: 2px;
+}
+.treatment-row .treatment-meta .pill {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+width: max-content;
+white-space: nowrap;
+flex: 0 0 auto;
+background-color: rgba(255, 255, 255, 0.92);
+color: var(--purple-deep);
+border: 1px solid rgba(173, 86, 196, 0.25);
+font-size: 0.92rem;
+font-weight: 800;
+padding: 6px 14px;
+border-radius: 999px;
+transition: transform 0.25s ease, background-color 0.25s ease;
+}
+.treatment-row:hover .treatment-meta .pill {
+background-color: #ffffff;
+border-color: var(--purple-mid);
+}
+.treatment-body h3 {
+grid-column: 1;
+font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+font-weight: 800;
+color: #ad1457;
+line-height: 1.22;
+letter-spacing: -0.02em;
+margin: 0;
+text-align: center;
+}
+.treatment-body p {
+grid-column: 1;
+width: 100%;
+font-size: 0.92rem;
+color: var(--text-body);
+line-height: 1.6;
+margin: 0;
+text-align: justify;
+text-justify: inter-word;
+}
+.treatment-row img {
+grid-column: 2;
+grid-row: 2 / span 3;
+width: 100%;
+height: 235px;
+object-fit: cover;
+background-color: #ffffff;
+border-radius: 20px;
+border: 3px solid #ffffff;
+box-shadow: 0 10px 24px rgba(76, 29, 149, 0.1);
+display: block;
+align-self: center;
+transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.treatment-row:hover img {
+transform: scale(1.04);
+}
+.link-btn {
+grid-column: 1;
+justify-self: start;
+align-self: end;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+padding: 13px 24px;
+border-radius: 14px;
+background-color: #ffffff;
+border: 1.5px solid var(--peach-border);
+color: var(--purple-dark);
+font-size: 0.94rem;
+font-weight: 700;
+line-height: 1.2;
+text-decoration: none;
+cursor: pointer;
+box-shadow: 0 6px 16px rgba(76, 29, 149, 0.08);
+transition:
+background-color 0.25s ease,
+color 0.25s ease,
+transform 0.25s ease,
+box-shadow 0.25s ease;
+}
+.link-btn::after {
+content: "→";
+display: inline-flex;
+align-items: center;
+font-size: 1.55rem;
+font-weight: 800;
+line-height: 0;
+transform: translateY(-1.5px);
+transition: transform 0.25s ease;
+}
+.link-btn:hover {
+background: linear-gradient(135deg, var(--purple-deep) 0%, var(--magenta-accent) 100%);
+border-color: transparent;
+color: #ffffff;
+transform: translateY(-2px);
+box-shadow: 0 10px 22px rgba(173, 20, 87, 0.25);
+}
+.link-btn:hover::after {
+transform: translate(5px, -1.5px);
+}
+/* =========================================================
+8. OUR CLINICAL TEAM (6 SPECIALTY CARDS)
+========================================================= */
+.section:has(.grid-8) .section-tag,
+.section:has(.grid-8) p.section-tag {
+display: block;
+text-align: center;
+font-size: 0.92rem;
+color: #ad1457;
+margin-bottom: 8px;
+}
+.section:has(.grid-8) h2 {
+display: block;
+text-align: center;
+color: #4c1d95;
+margin-bottom: 34px;
+}
+.grid-8 {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 28px;
+align-items: stretch;
+counter-reset: specialty-counter;
+}
+.grid-8 .card {
+position: relative;
+counter-increment: specialty-counter;
+display: flex;
+flex-direction: column;
+background: var(--white);
+border: 1.5px solid rgba(173, 86, 196, 0.18);
+border-left: 5px solid var(--purple-deep);
+border-radius: 18px;
+padding: 28px 26px;
+box-shadow: 0 8px 24px rgba(76, 29, 149, 0.06);
+transition:
+transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+box-shadow 0.35s ease,
+border-color 0.35s ease;
+}
+.grid-8 .card::before {
+content: "0" counter(specialty-counter) "  •  SPECIALTY";
+display: inline-flex;
+align-items: center;
+width: fit-content;
+padding: 5px 12px;
+border-radius: 999px;
+background-color: #f4e6f8;
+color: var(--purple-deep);
+font-size: 0.72rem;
+font-weight: 800;
+letter-spacing: 0.08em;
+margin-bottom: 14px;
+transition:
+background-color 0.3s ease,
+color 0.3s ease,
+transform 0.3s ease;
+}
+.grid-8 .card h3 {
+font-size: 1.2rem;
+font-weight: 800;
+color: #ad1457;
+line-height: 1.32;
+margin: 0 0 10px;
+}
+.grid-8 .card p {
+font-size: 0.94rem;
+color: var(--text-body);
+line-height: 1.65;
+text-align: justify;
+text-justify: inter-word;
+margin: 0;
+}
+.grid-8 .card:hover {
+transform: translateY(-7px);
+border-color: var(--purple-mid);
+border-left-color: var(--magenta-accent);
+box-shadow: var(--shadow-hover);
+}
+.grid-8 .card:hover::before {
+background-color: var(--purple-deep);
+color: var(--peach-border);
+transform: translateX(3px);
+}
+/* =========================================================
+9. AT-A-GLANCE TREATMENT COMPARISON TABLE (.pdc-table)
+========================================================= */
+.pdc-section.pdc-bg-light {
+background-color: var(--bg-lilac);
+}
+.pdc-section.pdc-bg-light .pdc-eyebrow,
+.pdc-eyebrow {
+display: inline-block;
+font-size: 0.96rem;
+font-weight: 800;
+letter-spacing: 0.09em;
+text-transform: uppercase;
+color: #4c1d95;
+margin-bottom: 8px;
+}
+.pdc-section.pdc-bg-light .pdc-title,
+#comparison-heading {
+color: #ad1457;
+}
+.pdc-table-card {
+background: var(--white);
+border: 1.5px solid var(--peach-border);
+border-radius: 18px;
+box-shadow: var(--shadow-soft);
+overflow: hidden;
+transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.pdc-table-card:hover {
+border-color: var(--purple-mid);
+box-shadow: var(--shadow-hover);
+}
+.pdc-table-responsive {
+width: 100%;
+overflow-x: auto;
+-webkit-overflow-scrolling: touch;
+}
+.pdc-table {
+width: 100%;
+border-collapse: collapse;
+text-align: left;
+min-width: 740px;
+}
+.pdc-table thead th {
+background: linear-gradient(135deg, var(--purple-deep) 0%, #6b21a8 100%);
+color: var(--white);
+font-size: 0.9rem;
+font-weight: 700;
+padding: 16px 20px;
+letter-spacing: 0.02em;
+}
+.pdc-table tbody tr {
+border-bottom: 1px solid #f3e8ff;
+transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.pdc-table tbody tr:nth-child(even) {
+background-color: var(--bg-lilac);
+}
+.pdc-table tbody tr:hover {
+background-color: var(--bg-blush);
+}
+.pdc-table tbody tr:last-child {
+border-bottom: none;
+}
+.pdc-table td {
+padding: 15px 20px;
+font-size: 0.94rem;
+color: var(--text-body);
+vertical-align: middle;
+}
+.pdc-table td strong {
+color: var(--purple-dark);
+font-weight: 700;
+}
+.pdc-badge {
+display: inline-block;
+padding: 5px 12px;
+border-radius: 999px;
+font-size: 0.82rem;
+font-weight: 700;
+white-space: nowrap;
+}
+.pdc-badge-green {
+background-color: #e6f6ec;
+color: #166534;
+}
+.pdc-badge-teal {
+background-color: #f4e6f8;
+color: var(--purple-deep);
+}
+.pdc-badge-blue {
+background-color: #fce7f3;
+color: var(--magenta-accent);
+}
+/* =========================================================
+10. PATIENT FAQS ACCORDION (800PX WIDTH, PURPLE HIGHLIGHT)
+========================================================= */
+section[aria-labelledby="treatment-faq-heading"] {
+background: linear-gradient(180deg, #faf6fb 0%, #fff4f8 50%, #faf6fb 100%);
+border-top: 1px solid rgba(255, 194, 186, 0.45);
+}
+section[aria-labelledby="treatment-faq-heading"] .faq-wrapper {
+display: flex;
+flex-direction: column;
+align-items: center;
+width: 100%;
+max-width: 800px;
+margin-left: auto;
+margin-right: auto;
+}
+section[aria-labelledby="treatment-faq-heading"] .faq-wrapper > span:first-child {
+display: inline-block;
+background: linear-gradient(135deg, #f3e4f9 0%, #ffe6ee 100%);
+color: #4c1d95;
+border: 1px solid rgba(76, 29, 149, 0.22);
+font-size: 0.98rem;
+font-weight: 700;
+letter-spacing: 0.09em;
+text-transform: uppercase;
+padding: 6px 16px;
+border-radius: 999px;
+margin-bottom: 12px;
+text-align: center;
+}
+section[aria-labelledby="treatment-faq-heading"] h2#treatment-faq-heading {
+text-align: center;
+max-width: 720px;
+color: #ad1457;
+margin: 0 0 34px;
+}
+section[aria-labelledby="treatment-faq-heading"] h2#treatment-faq-heading > span {
+color: #4c1d95;
+}
+section[aria-labelledby="treatment-faq-heading"] details {
+position: relative;
+width: 100%;
+max-width: 800px;
+margin-left: auto;
+margin-right: auto;
+text-align: left;
+background: #ffffff;
+border: 1.5px solid #f7c5d8;
+border-left: 5px solid var(--purple-mid);
+border-radius: 18px;
+padding: 18px 22px;
+margin-bottom: 14px;
+box-shadow: 0 8px 24px rgba(76, 29, 149, 0.05);
+transition:
+transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+border-color 0.28s ease,
+box-shadow 0.28s ease,
+background 0.28s ease;
+}
+section[aria-labelledby="treatment-faq-heading"] details:hover {
+transform: translateY(-3px);
+border-color: var(--purple-mid);
+box-shadow: 0 14px 30px rgba(173, 86, 196, 0.12);
+}
+section[aria-labelledby="treatment-faq-heading"] details[open] {
+background: linear-gradient(145deg, #ffffff 0%, #fdf5fc 65%, #fff2f6 100%);
+border-color: var(--magenta-accent);
+border-left-color: var(--magenta-accent);
+box-shadow: 0 16px 34px rgba(173, 20, 87, 0.12);
+}
+section[aria-labelledby="treatment-faq-heading"] summary {
+cursor: pointer;
+font-size: 1.04rem;
+font-weight: 700;
+color: var(--purple-dark);
+line-height: 1.45;
+list-style: none;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 14px;
+}
+section[aria-labelledby="treatment-faq-heading"] summary::-webkit-details-marker {
+display: none;
+}
+section[aria-labelledby="treatment-faq-heading"] summary::after {
+content: "+";
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 34px;
+height: 34px;
+border-radius: 50%;
+background-color: #faf2fc;
+border: 1px solid rgba(173, 86, 196, 0.25);
+font-size: 1.25rem;
+font-weight: 700;
+color: var(--purple-mid);
+line-height: 1;
+margin-left: auto;
+flex-shrink: 0;
+transition:
+background 0.28s ease,
+color 0.28s ease,
+transform 0.28s ease;
+}
+section[aria-labelledby="treatment-faq-heading"] details:hover summary::after {
+background-color: var(--purple-mid);
+color: #ffffff;
+}
+section[aria-labelledby="treatment-faq-heading"] details[open] summary::after {
+content: "−";
+background: linear-gradient(135deg, var(--magenta-accent) 0%, #ff8da1 100%);
+border-color: transparent;
+color: #ffffff;
+transform: rotate(180deg);
+}
+section[aria-labelledby="treatment-faq-heading"] details p {
+margin: 14px 0 0;
+padding: 14px 0 0;
+border-top: 1px dashed rgba(173, 86, 196, 0.28);
+font-size: 0.95rem;
+text-align: justify;
+color: var(--text-body);
+line-height: 1.7;
+animation: faqFadeIn 0.28s ease;
+}
+@keyframes faqFadeIn {
+from {
+opacity: 0;
+transform: translateY(-4px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+/* =========================================================
+11. CTA BANNER & BOOKING MODAL
+========================================================= */
+.cta-banner {
+background: linear-gradient(135deg, #ffe6ee 0%, #f7e6fb 50%, #ffdfe9 100%);
+border-top: 1.5px solid #ffc2ba;
+border-bottom: 1.5px solid #ffc2ba;
+padding: 64px 20px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.cta-banner .container {
+position: relative;
+background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(253, 245, 252, 0.96) 100%);
+border: 1.5px solid #f7c5d8;
+border-radius: 28px;
+padding: 48px 36px;
+box-shadow: 0 18px 42px rgba(76, 29, 149, 0.08);
+max-width: 960px;
+margin-left: auto;
+margin-right: auto;
+transition:
+transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+box-shadow 0.35s ease,
+border-color 0.35s ease;
+}
+.cta-banner .container:hover {
+transform: translateY(-4px);
+border-color: var(--purple-mid);
+box-shadow: var(--shadow-hover);
+}
+.cta-banner h2 {
+font-size: clamp(1.6rem, 3vw, 2.2rem);
+font-weight: 800;
+color: #ad1457;
+line-height: 1.25;
+letter-spacing: -0.02em;
+max-width: 720px;
+margin: 0 auto 14px;
+}
+.cta-banner p {
+font-size: 1.02rem;
+color: #4c1d95;
+font-weight: 500;
+line-height: 1.65;
+max-width: 660px;
+margin: 0 auto 28px;
+}
+.cta-banner .btn.btn-white,
+.cta-banner .open-modal-btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+padding: 15px 30px;
+border-radius: 999px;
+background-color: #ffffff;
+border: 2px solid #25d366;
+color: #15803d;
+font-size: 1rem;
+font-weight: 800;
+letter-spacing: 0.01em;
+cursor: pointer;
+box-shadow: 0 8px 22px rgba(37, 211, 102, 0.18);
+transition:
+background-color 0.28s ease,
+border-color 0.28s ease,
+color 0.28s ease,
+transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+box-shadow 0.28s ease;
+}
+.cta-banner .btn.btn-white:hover,
+.cta-banner .open-modal-btn:hover {
+background-color: #25d366;
+border-color: #25d366;
+color: #ffffff;
+transform: translateY(-3px) scale(1.02);
+box-shadow: 0 14px 30px rgba(37, 211, 102, 0.38);
+}
+.modal,
+.modal-backdrop {
+position: fixed;
+inset: 0;
+background: rgba(28, 12, 36, 0.65);
+backdrop-filter: blur(4px);
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 20px;
+z-index: 9999;
+}
+.hidden,
+.modal-backdrop[hidden] {
+display: none !important;
+}
+.modal-content,
+.modal-card {
+background: var(--white);
+padding: 30px 28px;
+border-radius: 20px;
+width: 100%;
+max-width: 430px;
+position: relative;
+border: 2px solid var(--peach-border);
+box-shadow: 0 24px 48px rgba(28, 12, 36, 0.26);
+animation: cardFadeRise 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.close-btn,
+.modal-close {
+position: absolute;
+right: 16px;
+top: 12px;
+background: none;
+border: none;
+font-size: 1.6rem;
+cursor: pointer;
+color: var(--purple-mid);
+transition: color 0.2s ease, transform 0.2s ease;
+}
+.close-btn:hover,
+.modal-close:hover {
+color: #ad1457;
+transform: scale(1.12);
+}
+.form-group {
+margin-bottom: 14px;
+}
+.form-group label {
+display: block;
+font-size: 0.86rem;
+font-weight: 700;
+color: var(--text-dark);
+margin-bottom: 5px;
+}
+.modal-content input,
+.modal-content select,
+.form-group input,
+.form-group select {
+width: 100%;
+padding: 11px 14px;
+border: 1.5px solid #cbd5e1;
+border-radius: 10px;
+font-size: 0.94rem;
+transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-group input:focus,
+.form-group select:focus {
+outline: none;
+border-color: var(--purple-mid);
+box-shadow: 0 0 0 3px rgba(173, 86, 196, 0.14);
+}
+@media (prefers-reduced-motion: reduce) {
+.hero-banner-bg,
+.hero-banner-text,
+html.js-reveal .reveal-up,
+html.js-reveal .reveal-left,
+.health-care-card-box,
+.step-card,
+.treatment-row,
+.grid-8 .card,
+.pdc-table-card,
+section[aria-labelledby="treatment-faq-heading"] details,
+.cta-banner .container,
+.modal-content,
+.modal-card {
+animation: none !important;
+transition: none !important;
+opacity: 1 !important;
+transform: none !important;
+}
+}
+
+/* =========================================================
+   12. COMPLETE 6-BREAKPOINT RESPONSIVE SYSTEM (+ MICRO SUB-TIER)
+       • Micro (<= 380px)        : iPhone SE, small Android phones
+       • 1. xs (< 576px)         : Standard smartphones (portrait)
+       • 2. sm (576px–767.98px)  : Large phones (landscape), small tablets
+       • 3. md (768px–991.98px)  : iPad Mini, iPad Air, tablets (portrait)
+       • 4. lg (992px–1199.98px) : iPad Pro, Nest Hub (1024px), small laptops
+       • 5. xl (1200px–1399.98px): Standard 13"–15" laptops
+       • 6. xxl (>= 1400px)      : Desktop monitors, 2K/4K wide screens
+   ========================================================= */
+
+/* 6. xxl (>= 1400px) : Desktop monitors, 2K/4K wide screens */
+@media (min-width: 1400px) {
+  .hero-img-banner {
+    height: 430px;
+  }
+
+  .health-care-card-box {
+    padding: 48px 52px;
+    gap: 40px;
+  }
+
+  .treatment-list {
+    gap: 32px;
+  }
+}
+
+/* 5. xl (1200px – 1399.98px) : Standard 13"–15" laptops */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .hero-img-banner {
+    height: 390px;
+  }
+
+  .treatment-row {
+    padding: 24px;
+    gap: 18px;
+  }
+
+  .treatment-row .treatment-meta .pill {
+    font-size: 0.85rem;
+    padding: 5px 12px;
+  }
+}
+
+/* 4. lg (992px – 1199.98px) : iPad Pro, Nest Hub (1024px), small laptops */
+@media (max-width: 1199.98px) {
+  .hero-img-banner {
+    height: 350px;
+  }
+
+  .hero-img-banner .container,
+  .health-care-card-section .container,
+  .section .container,
+  section .container,
+  .pdc-section .container,
+  .pdc-container {
+    padding-left: 36px;
+    padding-right: 36px;
+  }
+
+  .health-care-card-box {
+    padding: 36px;
+    gap: 28px;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .grid-4::before {
+    display: none;
+  }
+
+  .treatment-list {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .treatment-row img {
+    height: 250px;
+  }
+
+  .grid-8 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+/* 3. md (768px – 991.98px) : iPad Mini, iPad Air, tablets (portrait) */
+@media (max-width: 991.98px) {
+  .hero-img-banner {
+    height: 310px;
+  }
+
+  .hero-banner-bg {
+    object-position: 74% center;
+  }
+
+  .hero-banner-overlay {
+    /* background: linear-gradient(
+      90deg,
+      rgba(250, 246, 251, 0.92) 0%,
+      rgba(250, 246, 251, 0.72) 55%,
+      rgba(250, 246, 251, 0) 100%
+    ); */
+
+       background: transparent !important;
+  }
+
+  .hero-banner-text {
+    max-width: 460px;
+  }
+
+  .hero-img-banner .container,
+  .health-care-card-section .container,
+  .section .container,
+  section .container,
+  .pdc-section .container,
+  .pdc-container {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  .section,
+  section,
+  .pdc-section {
+    padding: 52px 0;
+  }
+
+  /* Tablet & Mobile Order: Pill -> Heading -> Image -> Paragraphs */
+  .health-care-card-box {
+    grid-template-columns: 1fr;
+    padding: 34px 30px;
+    gap: 18px;
+  }
+
+  .health-care-card-content {
+    display: contents;
+  }
+
+  .health-care-pill {
+    order: 1;
+    margin-bottom: 0;
+  }
+
+  .health-care-card-content h1,
+  .health-care-card-content h2 {
+    order: 2;
+    margin-bottom: 4px;
+  }
+
+  .health-care-card-media {
+    order: 3;
+    height: 300px;
+    min-height: 300px;
+    margin: 4px 0 8px;
+  }
+
+  .health-care-card-content p {
+    order: 4;
+     text-align: justify;
+    text-justify: inter-word;
+  }
+}
+
+/* 2. sm (576px – 767.98px) : Large phones (landscape), small tablets */
+@media (max-width: 767.98px) {
+  .hero-img-banner {
+    height: 260px;
+  }
+
+  .hero-banner-bg {
+    object-position: 82% center;
+  }
+
+  .hero-banner-overlay {
+    /* background: linear-gradient(
+      90deg,
+      rgba(250, 246, 251, 0.92) 0%,
+      rgba(250, 246, 251, 0.72) 55%,
+      rgba(250, 246, 251, 0) 100%
+    ); */
+
+       background: transparent !important;
+  }
+
+  .hero-banner-text {
+    max-width: 100%;
+  }
+
+  section.spark-banner-strip,
+  .spark-banner-strip {
+    height: 76px;
+  }
+
+  .spark-banner-strip .text {
+    letter-spacing: 0.04em;
+  }
+
+  .hero-img-banner .container,
+  .health-care-card-section .container,
+  .section .container,
+  section .container,
+  .pdc-section .container,
+  .pdc-container {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .section,
+  section,
+  .pdc-section {
+    padding: 46px 0;
+  }
+
+  .grid-4,
+  .grid-8 {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .step-card {
+    padding: 24px 20px;
+    border-radius: 16px;
+  }
+
+  .step-card p {
+    text-align: left;
+  }
+
+  .treatment-row {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    padding: 22px;
+    gap: 14px;
+    border-radius: 20px;
+  }
+
+  .treatment-row img {
+    grid-column: 1;
+    grid-row: 1;
+    height: 210px;
+    border-radius: 16px;
+  }
+
+  .treatment-row .treatment-meta {
+    grid-column: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .treatment-row .treatment-meta .pill {
+    white-space: normal;
+  }
+
+  .treatment-body h3,
+  .treatment-body p,
+  .link-btn {
+    grid-column: 1;
+  }
+
+  /* .link-btn {
+    width: 100%;
+    justify-self: stretch;
+    margin-top: 6px;
+  } */
+
+  /* Inside @media (max-width: 767.98px) */
+.link-btn {
+  width: fit-content;
+  max-width: 100%;
+  justify-self: center;
+  padding: 10px 18px;
+  font-size: 0.86rem;
+  border-radius: 12px;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.link-btn::after {
+  font-size: 1.3rem;
+}
+
+
+  .cta-banner {
+    padding: 46px 16px;
+  }
+
+  .cta-banner .container {
+    padding: 34px 20px;
+    border-radius: 22px;
+  }
+
+  .cta-banner .btn.btn-white,
+  .cta-banner .open-modal-btn {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 0.95rem;
+  }
+}
+
+/* 1. xs (< 576px) : Standard smartphones (portrait) */
+@media (max-width: 575.98px) {
+  .hero-img-banner .container,
+  .health-care-card-section .container,
+  .section .container,
+  section .container,
+  .pdc-section .container,
+  .pdc-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .health-care-card-section {
+    padding: 38px 0;
+  }
+
+  .health-care-card-box {
+    padding: 26px 20px;
+    border-radius: 20px;
+    text-align: center;
+  }
+
+  .health-care-pill {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .health-care-card-content p {
+    text-align: justify;
+    text-justify: inter-word;
+  }
+
+  .health-care-card-media {
+    height: 230px;
+    min-height: 230px;
+    border-radius: 16px;
+  }
+
+  .grid-8 .card {
+    padding: 24px 20px;
+  }
+
+  .grid-8 .card p {
+    text-align: justify;
+  }
+
+  /* Mobile Stacked Card View for Comparison Table */
+  /* Mobile Stacked Card View for Comparison Table (Centered) */
+  .pdc-table {
+    min-width: 100%;
+    text-align: center;
+  }
+
+  .pdc-table thead {
+    display: none;
+  }
+
+  .pdc-table,
+  .pdc-table tbody,
+  .pdc-table tr,
+  .pdc-table td {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+
+  .pdc-table tbody tr {
+    padding: 18px 16px;
+    border-bottom: 2px solid var(--peach-border);
+  }
+
+  .pdc-table td {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 0;
+    text-align: center;
+  }
+
+  .pdc-table td::before {
+    content: attr(data-label);
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--purple-mid);
+    margin-bottom: 4px;
+  }
+
+  .pdc-table td strong,
+  .pdc-badge {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    white-space: normal;
+  }
+
+  section[aria-labelledby="treatment-faq-heading"] details {
+    padding: 15px 16px;
+    border-radius: 14px;
+  }
+
+  section[aria-labelledby="treatment-faq-heading"] summary {
+    font-size: 0.96rem;
+    gap: 10px;
+  }
+
+  section[aria-labelledby="treatment-faq-heading"] summary::after {
+    width: 28px;
+    height: 28px;
+    font-size: 1.1rem;
+  }
+
+  section[aria-labelledby="treatment-faq-heading"] details p {
+    font-size: 0.9rem;
+  }
+}
+
+/* Micro (<= 380px) : iPhone SE, small Android phones */
+@media (max-width: 380px) {
+  .hero-img-banner {
+    height: 220px;
+  }
+
+  .hero-banner-text h1 {
+    font-size: 1.65rem;
+    margin-bottom: 8px;
+  }
+
+  .hero-banner-sub {
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+
+  section.spark-banner-strip,
+  .spark-banner-strip {
+    height: 64px;
+  }
+
+  .spark-banner-strip .text {
+    font-size: 1.1rem;
+  }
+
+  .hero-img-banner .container,
+  .health-care-card-section .container,
+  .section .container,
+  section .container,
+  .pdc-section .container,
+  .pdc-container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .section,
+  section,
+  .pdc-section {
+    padding: 36px 0;
+  }
+
+  .section h2,
+  section h2,
+  .health-care-card-content h1,
+  .health-care-card-content h2 {
+    font-size: 1.38rem;
+  }
+
+  .health-care-card-box,
+  .step-card,
+  .treatment-row,
+  .grid-8 .card {
+    padding: 20px 16px;
+    border-radius: 14px;
+  }
+
+  .health-care-card-media {
+    height: 195px;
+    min-height: 195px;
+  }
+
+  .treatment-row img {
+    height: 180px;
+  }
+
+  .treatment-row .treatment-meta .pill {
+    font-size: 0.8rem;
+    padding: 5px 11px;
+  }
+
+  .link-btn {
+    width: 100%;
+    font-size: 0.85rem;
+    padding: 10px 12px;
+  }
+}

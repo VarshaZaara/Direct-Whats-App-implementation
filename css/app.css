@@ -1,0 +1,2449 @@
+/* =========================================================
+   GLOBAL RESET & BASE
+   ========================================================= */
+/* * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+body { color: #1e293b; line-height: 1.6; background-color: #ffffff; }
+.container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; } */
+
+/* =========================================================
+   UNIFIED CONTAINER: 50PX LEFT & RIGHT SPACE BELOW HERO
+   ========================================================= */
+.stats-grid .container,
+.fluent-feature-section .container,
+#services .container,
+.trusted-split-section .container,
+.why-smilecare .container,
+.why-choose-split-section .why-choose-grid,
+.testimonials-section .container,
+.work-process-section .container,
+.cta-split-section .container {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 50px !important;
+  padding-right: 50px !important;
+  box-sizing: border-box !important;
+}
+
+/* =========================================================
+   5. HERO SECTION & ENTRANCE ANIMATION
+   ========================================================= */
+.btn,
+.hero-book-btn,
+.trusted-book-btn,
+.cta-blue-btn,
+.map-open-btn {
+  font-family: var(--font-body) !important;
+}
+
+/* ==========================================================================
+   HOMEPAGE HERO SECTION (WITH 8% LEFT MARGIN OFFSET — CLEANED)
+   ========================================================================== */
+.hero {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 620px !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 56px 50px !important;
+  color: #ffffff !important;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(35, 28, 38, 0.85) 0%,
+      rgba(35, 28, 38, 0.58) 38%,
+      rgba(35, 28, 38, 0.12) 64%,
+      rgba(35, 28, 38, 0) 100%
+    ),
+    url('/images/hero-family.webp') !important;
+  background-size: cover !important;
+  background-position: right bottom !important;
+  background-repeat: no-repeat !important;
+  box-sizing: border-box !important;
+}
+
+.hero .container {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+}
+
+.hero .hero-content {
+  width: 100% !important;
+  max-width: 645px !important;
+  margin-left: 8% !important;
+  margin-right: auto !important;
+  text-align: left !important;
+}
+
+.hero .badge {
+  display: block !important;
+  color: #FF9CE9 !important;
+  font-size: 1.2rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.4px !important;
+  text-transform: uppercase !important;
+  margin-bottom: 12px !important;
+  opacity: 0;
+  animation: slideUpFade 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 3.1vw, 2.75rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.05 !important;
+  margin: 0 0 18px !important;
+  color: #ffffff !important;
+  white-space: nowrap !important;
+  opacity: 0;
+  animation: slideUpFade 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
+}
+
+.hero p {
+  max-width: 645px !important;
+  color: #f8fafc !important;
+  font-size: 1.30rem !important;
+  font-weight: 500 !important;
+  line-height: 1.55 !important;
+  margin-bottom: 24px !important;
+  text-align: justify !important;
+  text-justify: inter-word !important;
+  opacity: 0;
+  animation: slideUpFade 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.8s forwards;
+}
+
+/* White Google 5-Star Rating Pill */
+.hero-google-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  height: 48px !important;
+  background-color: #ffffff !important;
+  padding: 0 20px !important;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14) !important;
+  margin-bottom: 0 !important;
+  margin-right: 22px !important;
+  vertical-align: middle !important;
+  opacity: 0;
+  animation: slideUpFade 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
+}
+
+.hero-google-pill svg {
+  width: 22px !important;
+  height: 22px !important;
+  flex-shrink: 0 !important;
+}
+
+.hero-google-pill .g-stars {
+  color: #fbbc04 !important;
+  font-size: 1.18rem !important;
+  letter-spacing: 2px !important;
+  line-height: 1 !important;
+}
+
+.hero-google-pill .g-count {
+  color: #AD56C4 !important;
+  font-size: 0.92rem !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+}
+
+/* Hero Action Row & Deep Purple "Book Now >" Button */
+.hero-actions {
+  display: inline-flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 16px !important;
+  margin-left: 0 !important;
+  vertical-align: middle !important;
+  opacity: 0;
+  animation: slideUpFade 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1.3s forwards;
+}
+
+.hero .hero-book-btn,
+.hero .hero-book-btn:hover,
+.hero .hero-book-btn:focus,
+.hero .hero-book-btn:visited,
+.hero .hero-book-btn * {
+  text-decoration: none !important;
+  text-decoration-line: none !important;
+  border-bottom: none !important;
+}
+
+.hero .hero-book-btn {
+  position: relative !important;
+  overflow: hidden !important;
+  z-index: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  height: 48px !important;
+  padding: 0 24px !important;
+  border-radius: 14px !important;
+  background-color: #4C1D95 !important;
+  border: 2px solid #ffffff !important;
+  color: #ffffff !important;
+  font-size: 0.96rem !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14) !important;
+  transition:
+    color 0.85s ease-in-out,
+    border-color 0.85s ease-in-out,
+    transform 0.4s ease,
+    box-shadow 0.4s ease !important;
+}
+
+.hero .hero-book-btn::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 0% !important;
+  height: 100% !important;
+  background-color: #FF8DA1 !important;
+  z-index: -1 !important;
+  transition: width 0.85s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.hero .hero-book-btn:hover,
+.hero .hero-book-btn:focus {
+  background-color: #4C1D95 !important;
+  border-color: #ffffff !important;
+  color: #0f172a !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 20px rgba(255, 141, 161, 0.4) !important;
+}
+
+.hero .hero-book-btn:hover::before,
+.hero .hero-book-btn:focus::before {
+  width: 100% !important;
+}
+
+.hero .hero-book-btn span {
+  display: inline-flex !important;
+  align-items: center !important;
+  font-size: 1.45rem !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  position: relative !important;
+  top: 1px !important;
+  transition: transform 0.3s ease !important;
+}
+
+.hero .hero-book-btn:hover span {
+  transform: translateX(4px) !important;
+}
+
+.hero .btn-primary {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+@keyframes slideUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(42px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Scaling for 8% Left Offset & Long Single-Line H1 */
+@media (max-width: 1199.98px) {
+  .hero .hero-content {
+    margin-left: 4% !important;
+  }
+  .hero h1 {
+    white-space: normal !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero {
+    padding: 44px 24px !important;
+    min-height: 520px !important;
+  }
+  .hero .hero-content {
+    margin-left: 0 !important;
+  }
+  .hero-google-pill {
+    margin-bottom: 14px !important;
+  }
+}
+
+
+/* =========================================================
+   6. STATS STRIP (RIGHT-TO-LEFT SLIDE ON SCROLL)
+   ========================================================= */
+.stats-grid {
+  width: 100%;
+  background: #AD56C4;
+  color: #ffffff;
+  padding: 28px 0;
+  overflow: hidden;
+}
+
+.stats-inner {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  opacity: 0;
+  transform: translateX(120px);
+  transition: opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stats-inner.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.stat-box strong {
+  display: block;
+  font-size: 1.75rem !important;
+  font-weight: 600 !important;
+  line-height: 1.15;
+  margin-bottom: 2px;
+  color: #ffffff;
+}
+
+.stat-box span {
+  font-size: 0.9375rem !important;
+  font-weight: 400 !important;
+  line-height: 1.2;
+  color: #FFC2BA;
+}
+
+/* =========================================================
+   7. FEATURE 2-COLUMN CARD (RIGHT-TO-LEFT SLIDE ON SCROLL)
+   ========================================================= */
+.fluent-feature-section {
+  width: 100%;
+  padding: 100px 0 52px !important;
+  background-color: #faf6fb;
+  overflow: hidden;
+}
+
+.fluent-feature-card {
+  display: grid !important;
+  grid-template-columns: 1.15fr 0.85fr !important;
+  gap: 36px !important;
+  align-items: center !important;
+  background: #ffffff !important;
+  border: 1.5px solid #FFC2BA !important;
+  border-radius: 20px !important;
+  padding: 28px 28px 28px 40px !important;
+  box-shadow: 0 10px 30px rgba(173, 86, 196, 0.1) !important;
+  opacity: 0;
+  transform: translateX(140px);
+  transition: opacity 1.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.7s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease;
+}
+
+.fluent-feature-card.is-visible {
+  opacity: 1 !important;
+  transform: translateX(0) !important;
+}
+
+.fluent-eyebrow {
+  display: block;
+ font-size: clamp(1.75rem, 2.6vw, 2.375rem);
+  font-weight: 800;
+  line-height: 1.16 !important;
+  /* color: #AD56C4; */
+  color:#AD1457;
+  margin-bottom: 14px;
+  letter-spacing: 0.03em !important;
+}
+
+.fluent-feature-section .fluent-feature-text .hero-lead-desc {
+  max-width: 100%;
+  font-size: 1.05rem !important;
+  font-weight: 400 !important;
+  line-height: 1.75 !important;
+  text-align: justify !important;
+  text-justify: inter-word !important;
+  hyphens: none !important;
+  color: #1e293b;
+  margin-bottom: 24px;
+}
+
+.fluent-feature-text .hero-lead-desc strong {
+  font-weight: 600 !important;
+}
+
+.fluent-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.9375rem !important;
+  font-weight: 600 !important;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.fluent-square-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 8px;
+  background-color: #AD56C4;
+  color: #ffffff;
+  font-size: 1.65rem !important;
+font-weight: 800 !important;
+line-height: 1;
+transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.fluent-action-link:hover .fluent-square-icon {
+background-color: #FF8DA1;
+color: #0f172a;
+transform: translateX(4px);
+}
+.fluent-feature-media {
+width: 100%;
+height: 320px !important;
+border-radius: 14px;
+overflow: hidden;
+flex-shrink: 0;
+}
+.fluent-feature-media img {
+width: 100% !important;
+height: 100% !important;
+object-fit: cover !important;
+object-position: center 20% !important;
+display: block;
+transition: transform 0.5s ease;
+}
+.fluent-feature-card:hover .fluent-feature-media img {
+transform: scale(1.04);
+}
+
+/* =========================================================
+8. DENTAL SERVICES SECTION & CARDS
+========================================================= */
+
+.section {
+  padding: 40px 0;
+}
+.bg-light {
+  background: #fff5f7;
+}
+.section-tag,
+.service-eyebrow,
+.trusted-eyebrow,
+.why-tag,
+.testimonials-tag,
+.cta-text .section-tag,
+.cta-text p:first-child {
+  font-size: 0.85rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.05em !important;
+}
+
+.section-tag {
+  /* color: #AD56C4; */
+  color:#AD1457;
+  text-transform: uppercase;
+   font-size: clamp(1.75rem, 2.6vw, 2.375rem);
+  font-weight: 800;
+}
+
+/* =========================================================
+   SECTION HEADER BLOCK (MATCHES #SERVICES)
+   ========================================================= */
+.section-header-block {
+  width: 100%;
+  margin-bottom: 44px;
+  background-color: #E0B0FF;
+  padding: 50px;
+  border-radius: 18px;
+}
+
+.section-header-block .section-tag {
+  display: block;
+  /* color: #0f172a; */
+  color:#AD1457;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  margin: 0 0 8px 0;
+}
+
+.section-header-block h2 {
+  /* font-size: clamp(1.75rem, 2.6vw, 2.375rem);
+  font-weight: 600; */
+   font-size: clamp(1.75rem, 2.6vw, 2.375rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px 0;
+}
+
+.section-header-block .section-lead {
+  width: 100%;
+  max-width: 100%;
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #334155;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: none;
+  margin: 0;
+}
+
+#services {
+  overflow-x: hidden;
+  padding-top: 50px !important;
+  padding-bottom: 84px !important;
+}
+#services h2 {
+  font-size: clamp(1.75rem, 2.6vw, 2.375rem) !important;
+  font-weight: 600 !important;
+  margin-bottom: 12px !important;
+}
+#services .section-lead,
+#services .container > p:not(.section-tag) {
+  font-size: 1.0rem !important;
+  font-weight: 500 !important;
+  line-height: 1.55 !important;
+  color: #334155 !important;
+  max-width: 100% !important;
+  text-align: justify !important;
+  text-justify: inter-word !important;
+}
+.services-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 24px !important;
+  padding: 56px 0 6px 0 !important;
+}
+.service-card {
+  display: flex !important;
+  flex-direction: column !important;
+  background: #ffffff !important;
+  border: 1.5px solid #FFC2BA !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 16px rgba(173, 86, 196, 0.08) !important;
+  opacity: 0;
+  transform: translateX(90px);
+  transition: opacity 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease,
+              border-color 0.3s ease !important;
+}
+.service-card.is-visible {
+  opacity: 1 !important;
+  transform: translateX(0) !important;
+}
+.service-card.is-visible:hover {
+  transform: translateY(-5px) !important;
+  border-color: #AD56C4 !important;
+  box-shadow: 0 14px 32px rgba(173, 86, 196, 0.16) !important;
+  transition-delay: 0s !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease !important;
+}
+.service-card-media {
+  padding: 10px 10px 0 10px;
+  width: 100%;
+  flex-shrink: 0;
+}
+.service-card-media img {
+  width: 100% !important;
+  height: 195px !important;
+  object-fit: cover !important;
+  border-radius: 12px !important;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.service-card:hover .service-card-media img {
+  transform: scale(1.04);
+}
+.service-info {
+  align-items: center !important;
+  padding: 20px 22px 24px !important;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.service-card .service-eyebrow,
+.service-card .service-info h3,
+.service-card .service-info p,
+.service-card .fluent-card-btn {
+  opacity: 0 !important;
+  transform: translateY(34px) !important;
+  transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.service-card.is-visible .service-eyebrow {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  transition-delay: 0.35s !important;
+}
+.service-card.is-visible .service-info h3 {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  transition-delay: 0.5s !important;
+}
+.service-card.is-visible .service-info p {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  transition-delay: 0.65s !important;
+}
+.service-card.is-visible .fluent-card-btn {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  transition-delay: 0.8s !important;
+}
+.service-eyebrow {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  /* color: #AD56C4; */
+  color:#AD1457;
+  margin-bottom: 6px;
+  font-size: 1.0rem !important;
+}
+.service-info h3 {
+  font-size: 1.35rem !important;
+  font-weight: 600 !important;
+  /* color: #0f172a !important; */
+  color:#4C1D95;
+  margin-top: 8px !important;
+  margin-bottom: 10px !important;
+  line-height: 1.25 !important;
+  text-align: center;
+}
+.service-info p {
+  font-size: 1rem !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+  text-align: justify !important;
+  text-justify: inter-word !important;
+  hyphens: none !important;
+  color: #475569 !important;
+  margin-bottom: 22px !important;
+}
+.fluent-card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin-top: auto;
+  text-decoration: none;
+  font-size: 0.9375rem !important;
+  font-weight: 600 !important;
+  color:#4C1D95;
+}
+
+.card-chevron-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 7px;
+  background-color: #AD56C4;
+  font-size: 0;
+  line-height: 0;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.card-chevron-box::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-top: 2.8px solid #ffffff;
+  border-right: 2.8px solid #ffffff;
+  transform: translateX(-2px) rotate(45deg);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.fluent-card-btn:hover .card-chevron-box {
+  background-color: #FF8DA1;
+  transform: translateX(3px);
+}
+
+.fluent-card-btn:hover .card-chevron-box::before {
+  border-color: #0f172a;
+}
+
+#services .section-tag,
+#services h2,
+#services .section-lead,
+#services .container > p:not(.section-tag) {
+  opacity: 0;
+  transform: translateY(45px);
+  transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#services .section-tag.is-visible,
+#services h2.is-visible,
+#services .section-lead.is-visible,
+#services .container > p:not(.section-tag).is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+9. TRUSTED DENTIST 2-COLUMN SPLIT SECTION
+========================================================= */
+.trusted-split-section {
+padding: 84px 0 !important;
+background-color: #ffffff;
+overflow: hidden;
+}
+.trusted-split-grid {
+display: grid;
+grid-template-columns: 1.05fr 0.95fr;
+gap: 64px;
+align-items: center;
+}
+.trusted-content {
+padding-left: 0;
+padding-right: 12px;
+}
+.trusted-content .trusted-eyebrow,
+.trusted-content h2,
+.trusted-content p,
+.trusted-content .trusted-book-btn {
+opacity: 0 !important;
+transform: translateY(22px) !important;
+transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.trusted-split-section.is-visible .trusted-eyebrow { opacity: 1 !important; transform: translateY(0) !important; transition-delay: 0ms !important; }
+.trusted-split-section.is-visible h2 { opacity: 1 !important; transform: translateY(0) !important; transition-delay: 150ms !important; }
+.trusted-split-section.is-visible p:nth-of-type(1) { opacity: 1 !important; transform: translateY(0) !important; transition-delay: 300ms !important; }
+.trusted-split-section.is-visible p:nth-of-type(2) { opacity: 1 !important; transform: translateY(0) !important; transition-delay: 450ms !important; }
+.trusted-split-section.is-visible .trusted-book-btn { opacity: 1 !important; transform: translateY(0) !important; transition-delay: 600ms !important; }
+.trusted-eyebrow {
+display: block;
+text-transform: uppercase;
+/* color: #AD56C4; */
+ color:#4C1D95;
+margin-bottom: 10px;
+}
+.trusted-content h2 {
+font-size: clamp(1.75rem, 2.6vw, 2.375rem) !important;
+font-weight: 800 !important;
+line-height: 1.16;
+/* color: #AD56C4; */
+color:#AD1457;
+margin-bottom: 20px;
+}
+.trusted-content p {
+font-size: 1rem !important;
+font-weight: 400 !important;
+line-height: 1.7;
+color: #475569;
+margin-bottom: 18px;
+text-align: justify;
+text-justify: inter-word;
+hyphens: none;
+}
+.trusted-content p strong {
+display: inline !important;
+font-weight: 600 !important;
+color: #1e293b;
+border-bottom: 1.5px solid transparent;
+transition: color 0.2s ease, border-color 0.2s ease;
+}
+.trusted-content p strong:hover {
+color: #AD56C4;
+border-bottom-color: #AD56C4;
+}
+/* Book Now Button */
+.trusted-content .trusted-book-btn {
+position: relative !important;
+overflow: hidden !important;
+z-index: 1 !important;
+display: inline-flex !important;
+align-items: center !important;
+justify-content: center !important;
+gap: 12px !important;
+height: 48px !important;
+padding: 0 24px !important;
+border-radius: 14px !important;
+background-color: #4C1D95 !important;
+border: 2px solid #ffffff !important;
+color: #ffffff !important;
+font-size: 0.9375rem !important;
+font-weight: 600 !important;
+cursor: pointer !important;
+}
+.trusted-content .trusted-book-btn::before {
+content: '' !important;
+position: absolute !important;
+top: 0 !important;
+left: 0 !important;
+width: 0% !important;
+height: 100% !important;
+background-color: #FF8DA1 !important;
+z-index: -1 !important;
+transition: width 0.85s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+.trusted-content .trusted-book-btn:hover,
+.trusted-content .trusted-book-btn:focus {
+border-color: #FF8DA1 !important;
+color: #0f172a !important;
+transform: translateY(-2px) !important;
+box-shadow: 0 8px 20px rgba(255, 141, 161, 0.4) !important;
+transition-delay: 0ms !important;
+}
+.trusted-content .trusted-book-btn:hover::before,
+.trusted-content .trusted-book-btn:focus::before {
+width: 100% !important;
+}
+.trusted-content .trusted-book-btn span {
+display: inline-flex !important;
+align-items: center !important;
+font-size: 1.65rem !important;
+font-weight: 800 !important;
+line-height: 1 !important;
+position: relative !important;
+top: -1px !important;
+transition: transform 0.3s ease !important;
+}
+.trusted-content .trusted-book-btn:hover span {
+transform: translateX(4px) !important;
+}
+/* Overlapping Photo Collage & Dot Grids */
+.trusted-collage {
+position: relative;
+width: 100%;
+min-height: 470px;
+display: flex;
+align-items: center;
+justify-content: center;
+padding-right: 0;
+}
+.photo-frame {
+position: absolute;
+width: 60%;
+height: 295px;
+border-radius: 20px;
+border: 3px solid #AD56C4;
+background-color: #ffffff;
+padding: 6px;
+box-shadow: 0 14px 32px rgba(173, 86, 196, 0.16);
+overflow: hidden;
+opacity: 0 !important;
+transform: scale(0.94) !important;
+transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+border-color 0.3s ease !important;
+}
+.trusted-split-section.is-visible .frame-top-left { opacity: 1 !important; transform: scale(1) !important; transition-delay: 150ms !important; }
+.trusted-split-section.is-visible .frame-bottom-right { opacity: 1 !important; transform: scale(1) !important; transition-delay: 350ms !important; }
+.photo-frame img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+border-radius: 14px;
+display: block;
+transition: transform 0.4s ease-out;
+will-change: transform;
+}
+.trusted-split-section:hover .photo-frame img,
+.photo-frame:hover img {
+transform: scale(1.05);
+}
+.frame-top-left { top: 0; left: 0; z-index: 2; }
+.frame-bottom-right { bottom: 0; right: 0; z-index: 3; }
+.photo-frame:hover { border-color: #FF8DA1; }
+.dot-grid {
+position: absolute;
+width: 112px;
+height: 112px;
+background-image: radial-gradient(#AD56C4 2.5px, transparent 2.5px);
+background-size: 18px 18px;
+opacity: 0.75;
+z-index: 1;
+pointer-events: none;
+}
+.dots-top-right { top: 18px; right: 32px; }
+.dots-bottom-left { bottom: 18px; left: 48px; }
+/* =========================================================
+10. WHY PREM'S DENTAL CARE (CARDS + WORDS)
+========================================================= */
+.why-smilecare {
+width: 100%;
+background-color: #FFC2BA;
+padding: 80px 0;
+overflow: hidden;
+}
+.why-tag {
+/* color: #AD56C4; */
+ color: #0f172a;
+text-transform: uppercase;
+margin-bottom: 8px;
+}
+.why-heading {
+font-size: clamp(1.75rem, 2.6vw, 2.375rem) !important;
+font-weight: 800 !important;
+/* color: #0f172a; */
+color:#AD1457;
+margin-bottom: 36px;
+}
+#why-us .why-tag,
+#why-us .why-heading {
+opacity: 0;
+transform: translateY(36px);
+transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#why-us.is-visible .why-tag { opacity: 1; transform: translateY(0); transition-delay: 0ms; }
+#why-us.is-visible .why-heading { opacity: 1; transform: translateY(0); transition-delay: 180ms; }
+.why-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 24px;
+align-items: stretch !important;
+}
+.why-card {
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+justify-content: flex-start !important;
+background: #ffffff;
+border: 1px solid rgba(173, 86, 196, 0.16);
+border-radius: 18px;
+padding: 24px 24px 26px !important;
+box-shadow: 0 2px 6px rgba(173, 86, 196, 0.06), 0 12px 28px rgba(173, 86, 196, 0.1);
+opacity: 0;
+transform: translateX(90px);
+transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+transform 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+box-shadow 0.3s ease,
+border-color 0.3s ease;
+}
+#why-us.is-visible .why-card:nth-child(1) { opacity: 1; transform: translateX(0); transition-delay: 150ms; }
+#why-us.is-visible .why-card:nth-child(2) { opacity: 1; transform: translateX(0); transition-delay: 400ms; }
+#why-us.is-visible .why-card:nth-child(3) { opacity: 1; transform: translateX(0); transition-delay: 650ms; }
+#why-us.is-visible .why-card:nth-child(4) { opacity: 1; transform: translateX(0); transition-delay: 900ms; }
+#why-us.is-visible .why-card:hover {
+transform: translateY(-6px);
+border-color: #AD56C4;
+box-shadow: 0 8px 18px rgba(173, 86, 196, 0.12), 0 20px 38px rgba(173, 86, 196, 0.18);
+transition-delay: 0ms !important;
+transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease !important;
+}
+.why-card h3,
+.why-card p {
+opacity: 0 !important;
+transform: translateY(36px) !important;
+transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+#why-us.is-visible .why-card:nth-child(1) h3 { opacity: 1 !important; transform: translateY(0) !important; transition-delay: 450ms !important; }
+#why-us.is-visible .why-card:nth-child(1) p  { opacity: 1 !important; transform: translateY(0) !important; transition-delay: 650ms !important; }
+#why-us.is-visible .why-card:nth-child(2) h3 { opacity: 1 !important; transform: translateY(0) !important; transition-delay: 700ms !important; }
+#why-us.is-visible .why-card:nth-child(2) p  { opacity: 1 !important; transform: translateY(0) !important; transition-delay: 900ms !important; }
+#why-us.is-visible .why-card:nth-child(3) h3 { opacity: 1 !important; transform: translateY(0) !important; transition-delay: 950ms !important; }
+#why-us.is-visible .why-card:nth-child(3) p  { opacity: 1 !important; transform: translateY(0) !important; transition-delay: 1150ms !important; }
+#why-us.is-visible .why-card:nth-child(4) h3 { opacity: 1 !important; transform: translateY(0) !important; transition-delay: 1200ms !important; }
+#why-us.is-visible .why-card:nth-child(4) p  { opacity: 1 !important; transform: translateY(0) !important; transition-delay: 1400ms !important; }
+.why-icon-tile {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 42px;
+height: 42px;
+border-radius: 10px;
+background-color: #ffffff;
+border: 1.5px solid #e2e8f0;
+box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+color: #AD56C4;
+margin-bottom: 14px !important;
+transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+.why-icon-tile svg {
+width: 20px;
+height: 20px;
+}
+.why-card:hover .why-icon-tile {
+background-color: #AD56C4;
+border-color: #AD56C4;
+color: #ffffff;
+transform: scale(1.06);
+}
+.why-card h3 {
+font-size: 1.2rem !important;
+font-weight: 600 !important;
+text-align: center;
+letter-spacing: -0.01em;
+/* color: #0f172a; */
+ color:#4C1D95;
+line-height: 1.3;
+margin-top: 0 !important;
+margin-bottom: 10px !important;
+}
+.why-card p {
+font-size: 1rem !important;
+font-weight: 400 !important;
+color: #334155 !important;
+line-height: 1.6 !important;
+margin: 0 !important;
+text-align: justify;
+}
+
+
+/* =========================================================
+11.WHY CHOOSE PREM'S DENTAL CARE — 8-FEATURE SPLIT
+========================================================= */
+.why-choose-split-section {
+width: 100%;
+background-color: #faf6fb;
+padding: 80px 0;
+overflow: hidden;
+}
+.why-choose-split-section .why-choose-grid {
+display: grid;
+grid-template-columns: 1.25fr 0.9fr;
+gap: 48px;
+align-items: stretch;
+}
+.why-choose-content {
+padding: 0;
+}
+.why-choose-title {
+font-size: clamp(1.85rem, 2.8vw, 2.45rem);
+font-weight: 800;
+/* color: #1e293b; */
+ color:#4C1D95;
+margin-bottom: 32px;
+opacity: 0;
+transform: translateY(34px);
+transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.why-choose-title span {
+/* color: #AD56C4; */
+color: #AD1457;
+}
+.why-choose-split-section.is-visible .why-choose-title {
+opacity: 1;
+transform: translateY(0);
+}
+.why-choose-list {
+display: flex;
+flex-direction: column;
+gap: 20px;
+}
+.why-choose-item {
+display: flex;
+align-items: flex-start;
+gap: 16px;
+opacity: 0;
+transform: translateY(32px);
+transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.why-choose-split-section.is-visible .why-choose-item {
+opacity: 1;
+transform: translateY(0);
+}
+.why-choose-split-section.is-visible .why-choose-item:nth-child(1) { transition-delay: 100ms; }
+.why-choose-split-section.is-visible .why-choose-item:nth-child(2) { transition-delay: 180ms; }
+.why-choose-split-section.is-visible .why-choose-item:nth-child(3) { transition-delay: 260ms; }
+.why-choose-split-section.is-visible .why-choose-item:nth-child(4) { transition-delay: 340ms; }
+.why-choose-split-section.is-visible .why-choose-item:nth-child(5) { transition-delay: 420ms; }
+.why-choose-split-section.is-visible .why-choose-item:nth-child(6) { transition-delay: 500ms; }
+.why-choose-split-section.is-visible .why-choose-item:nth-child(7) { transition-delay: 580ms; }
+.why-choose-split-section.is-visible .why-choose-item:nth-child(8) { transition-delay: 660ms; }
+.wc-icon {
+width: 42px;
+height: 42px;
+min-width: 42px;
+border-radius: 10px;
+background-color: #ffffff;
+border: 1.5px solid rgba(173, 86, 196, 0.22);
+/* color: #AD56C4; */
+color: #AD56C4;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+margin-top: 2px;
+box-shadow: 0 4px 12px rgba(173, 86, 196, 0.08);
+transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+.wc-icon svg {
+width: 20px;
+height: 20px;
+}
+
+
+/* Single unified white card holding all 8 items */
+.why-choose-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background-color: #ffffff;
+  border: 1.5px solid #FFC2BA;
+  border-radius: 18px;
+  padding: 24px 28px;
+  box-shadow: 0 10px 30px rgba(173, 86, 196, 0.1);
+}
+
+/* Individual row inside the single white box */
+.why-choose-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(173, 86, 196, 0.14);
+}
+
+.why-choose-item:first-child {
+  padding-top: 0;
+}
+
+.why-choose-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+/* Reset .wc-text so it doesn't create separate inner boxes */
+.wc-text {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+/* High-contrast heading & justified text */
+.wc-text h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #4C1D95;
+  margin-bottom: 4px;
+  text-align: left;
+}
+
+.wc-text p {
+  font-size: 0.92rem;
+  color: #334155;
+  line-height: 1.58;
+  margin: 0;
+  text-align: justify !important;
+  text-justify: inter-word !important;
+  hyphens: none !important;
+}
+
+
+.why-choose-item:hover .wc-icon {
+background-color: #AD56C4;
+border-color: #FF8DA1;
+color: #ffffff;
+transform: translateY(-2px);
+}
+
+.why-choose-media {
+position: relative;
+overflow: hidden;
+border-radius: 20px;
+border: 3px solid #ffffff;
+box-shadow: 0 14px 34px rgba(173, 86, 196, 0.14);
+min-height: 100%;
+opacity: 0;
+transform: translateY(28px) scale(0.97);
+transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1) 180ms,
+transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 180ms,
+box-shadow 0.4s ease;
+}
+.why-choose-split-section.is-visible .why-choose-media {
+opacity: 1;
+transform: translateY(0) scale(1);
+}
+
+.why-choose-media img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.08);
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+}
+
+
+.why-choose-split-section.is-visible .why-choose-media:hover {
+transform: translateY(-4px);
+box-shadow: 0 20px 42px rgba(173, 86, 196, 0.22);
+transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.why-choose-split-section.is-visible .why-choose-media:hover img {
+transform: scale(1.04);
+transition: transform 0.65s ease;
+}
+
+
+
+
+/* =========================================================
+12. TESTIMONIALS & MARQUEE
+========================================================= */
+.testimonials-section {
+background-color: #ffffff;
+padding: 80px 0;
+overflow: hidden;
+}
+.testimonials-tag {
+/* color: #AD56C4; */
+ color:#4C1D95;
+text-transform: uppercase;
+margin-bottom: 8px;
+}
+.testimonials-heading {
+font-size: clamp(1.75rem, 2.6vw, 2.375rem) !important;
+font-weight: 600 !important;
+/* color: #0f172a; */
+color: #AD1457;
+margin-bottom: 36px;
+}
+.testimonials-section .testimonials-tag,
+.testimonials-section .testimonials-heading {
+opacity: 0;
+transform: translateY(38px);
+transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.testimonials-section.is-visible .testimonials-tag { opacity: 1; transform: translateY(0); transition-delay: 0ms; }
+.testimonials-section.is-visible .testimonials-heading { opacity: 1; transform: translateY(0); transition-delay: 200ms; }
+.review-card {
+background: #ffffff;
+border: 1.5px solid #FFC2BA;
+border-radius: 12px;
+padding: 28px;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+box-shadow: 0 2px 10px rgba(173, 86, 196, 0.05);
+}
+.review-top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 18px;
+}
+.stars {
+/* color: #AD56C4; */
+ color:#4C1D95;
+letter-spacing: 3px;
+}
+.treatment-pill {
+background-color: #FFC2BA;
+color: #0f172a;
+font-size: 0.75rem !important;
+font-weight: 600 !important;
+padding: 4px 12px;
+border-radius: 20px;
+}
+.review-quote {
+font-size: 0.9375rem !important;
+font-weight: 400 !important;
+color: #1e293b;
+line-height: 1.65;
+margin-bottom: 24px;
+font-style: normal;
+text-align: justify !important;
+text-justify: inter-word !important;
+hyphens: none !important;
+}
+.review-footer {
+display: flex;
+justify-content: space-between;
+align-items: flex-end;
+}
+.patient-info strong {
+display: block;
+font-size: 0.9375rem !important;
+font-weight: 600 !important;
+color: #0f172a;
+}
+.patient-info span,
+.review-date {
+font-size: 0.8125rem !important;
+font-weight: 400 !important;
+color: #64748b;
+}
+.marquee-wrapper {
+width: 100%;
+overflow: hidden;
+padding: 10px 0 20px;
+}
+.marquee-track {
+display: flex;
+gap: 24px;
+width: max-content;
+animation: scrollMarquee 35s linear infinite;
+}
+.marquee-wrapper:hover .marquee-track {
+animation-play-state: paused;
+}
+.marquee-card {
+width: 440px;
+flex-shrink: 0;
+}
+@keyframes scrollMarquee {
+0% { transform: translateX(0); }
+100% { transform: translateX(-50%); }
+}
+/* =========================================================
+THE WAY WE WORK — 6-STEP HORIZONTAL PROCESS TIMELINE
+========================================================= */
+.work-process-section {
+width: 100%;
+background-color: #faf6fb;
+border-top: 1px solid rgba(173, 86, 196, 0.12);
+padding: 80px 0;
+overflow: hidden;
+}
+.work-process-title {
+text-align: center;
+font-size: clamp(1.85rem, 2.8vw, 2.5rem);
+font-weight: 600;
+/* color: #1e293b; */
+ color:#4C1D95;
+margin-bottom: 54px;
+opacity: 0;
+transform: translateY(36px);
+transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.work-process-section.is-visible .work-process-title {
+opacity: 1;
+transform: translateY(0);
+}
+.work-process-title span {
+/* color: #AD56C4; */
+color: #AD1457;
+}
+
+.work-steps-grid {
+display: grid;
+grid-template-columns: repeat(6, 1fr);
+gap: 18px;
+align-items: start;
+}
+.work-step {
+position: relative;
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+padding: 0 6px;
+}
+.work-step:not(:last-child)::after {
+content: '';
+position: absolute;
+top: 43px;
+left: calc(50% + 52px);
+width: calc(100% - 86px);
+height: 1.5px;
+background-color: #FFC2BA;
+z-index: 1;
+opacity: 0;
+transform: scaleX(0);
+transform-origin: left center;
+transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.work-process-section.is-visible .work-step:not(:last-child)::after {
+opacity: 1;
+transform: scaleX(1);
+}
+.step-circle {
+position: relative;
+overflow: hidden;
+z-index: 2;
+width: 86px;
+height: 86px;
+border-radius: 50%;
+background-color: #ffffff;
+border: 2px solid #AD56C4;
+color: #AD56C4;
+display: flex;
+align-items: center;
+justify-content: center;
+margin-bottom: 20px;
+box-shadow: 0 6px 18px rgba(173, 86, 196, 0.12);
+transition: color 0.35s ease,
+border-color 0.35s ease,
+transform 0.3s ease,
+box-shadow 0.3s ease;
+}
+.step-circle::before {
+content: '';
+position: absolute;
+left: 0;
+bottom: 0;
+width: 100%;
+height: 0%;
+background-color: #AD56C4;
+z-index: -1;
+transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.work-step:hover .step-circle {
+border-color: #FF8DA1;
+color: #ffffff;
+transform: translateY(-4px);
+box-shadow: 0 10px 22px rgba(173, 86, 196, 0.25);
+}
+.work-step:hover .step-circle::before {
+height: 100%;
+}
+.work-process-section.is-visible .step-circle {
+opacity: 1;
+transform: translateX(0);
+}
+.work-process-section.is-visible .work-step:hover .step-circle {
+background-color: #AD56C4;
+border-color: #FF8DA1;
+color: #ffffff;
+transform: translateY(-4px);
+transition-delay: 0ms !important;
+transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+}
+.step-circle svg {
+width: 34px;
+height: 34px;
+}
+.step-badge-text {
+font-size: 1.05rem;
+font-weight: 800;
+letter-spacing: 0.02em;
+}
+.work-step p {
+font-size: 0.92rem;
+font-weight: 400;
+color: #334155;
+line-height: 1.55;
+max-width: 175px;
+margin: 0 auto;
+opacity: 0;
+transform: translateY(36px);
+transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.work-process-section.is-visible .work-step p {
+opacity: 1;
+transform: translateY(0);
+}
+.work-process-section.is-visible .work-step:nth-child(1) .step-circle { transition-delay: 150ms; }
+.work-process-section.is-visible .work-step:nth-child(2) .step-circle { transition-delay: 300ms; }
+.work-process-section.is-visible .work-step:nth-child(3) .step-circle { transition-delay: 450ms; }
+.work-process-section.is-visible .work-step:nth-child(4) .step-circle { transition-delay: 600ms; }
+.work-process-section.is-visible .work-step:nth-child(5) .step-circle { transition-delay: 750ms; }
+.work-process-section.is-visible .work-step:nth-child(6) .step-circle { transition-delay: 900ms; }
+.work-process-section.is-visible .work-step:nth-child(1)::after { transition-delay: 350ms; }
+.work-process-section.is-visible .work-step:nth-child(2)::after { transition-delay: 500ms; }
+.work-process-section.is-visible .work-step:nth-child(3)::after { transition-delay: 650ms; }
+.work-process-section.is-visible .work-step:nth-child(4)::after { transition-delay: 800ms; }
+.work-process-section.is-visible .work-step:nth-child(5)::after { transition-delay: 950ms; }
+.work-process-section.is-visible .work-step:nth-child(1) p { transition-delay: 400ms; }
+.work-process-section.is-visible .work-step:nth-child(2) p { transition-delay: 550ms; }
+.work-process-section.is-visible .work-step:nth-child(3) p { transition-delay: 700ms; }
+.work-process-section.is-visible .work-step:nth-child(4) p { transition-delay: 850ms; }
+.work-process-section.is-visible .work-step:nth-child(5) p { transition-delay: 1000ms; }
+.work-process-section.is-visible .work-step:nth-child(6) p { transition-delay: 1150ms; }
+/* =========================================================
+12. SOFT PASTEL PEACH 2-COLUMN CTA SECTION
+========================================================= */
+.cta-split-section {
+width: 100%;
+background-color: #FFC2BA;
+padding: 96px 0 !important;
+overflow: hidden;
+}
+.cta-split-grid {
+display: grid;
+grid-template-columns: 1fr 1.15fr;
+gap: 56px;
+align-items: center;
+}
+.cta-text .section-tag,
+.cta-text p:first-child,
+.cta-text h2,
+.cta-text p:not(:first-child),
+.cta-text .cta-blue-btn {
+opacity: 0;
+transform: translateY(42px);
+transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cta-split-section.is-visible .cta-text .section-tag,
+.cta-split-section.is-visible .cta-text p:first-child { opacity: 1; transform: translateY(0); transition-delay: 0ms; color:#4C1D95 }
+.cta-split-section.is-visible .cta-text h2 { opacity: 1; transform: translateY(0); transition-delay: 180ms; }
+.cta-split-section.is-visible .cta-text p:not(:first-child) { opacity: 1; transform: translateY(0); transition-delay: 360ms; }
+.cta-split-section.is-visible .cta-text .cta-blue-btn { opacity: 1; transform: translateY(0); transition-delay: 540ms; }
+.cta-text h2 {
+font-size: 2.0rem !important;
+font-weight: 800 !important;
+/* color: #0f172a; */
+color: #AD1457;
+line-height: 1.16;
+margin-bottom: 18px;
+margin-top: 10px;
+}
+.cta-text p:not(:first-child) {
+font-size: 1.1rem !important;
+font-weight: 400 !important;
+color: #1e293b;
+line-height: 1.68;
+margin-bottom: 30px;
+max-width: 500px;
+}.cta-split-section .cta-blue-btn {
+  position: relative !important;
+  overflow: hidden !important;
+  z-index: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  height: 48px !important;
+  padding: 0 26px !important;
+  border-radius: 16px !important;
+  background-color: #4C1D95 !important;
+  border: none !important;
+  color: #ffffff !important;
+  text-decoration: none !important; /* Removes the underline from text and arrow */
+  font-family: 'Segoe UI', sans-serif !important;
+  font-size: 0.9375rem !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.85s ease-in-out, box-shadow 0.4s ease !important;
+}
+
+
+.cta-split-section .cta-blue-btn span {
+  display: inline-flex !important;
+  align-items: center !important;
+  text-decoration: none !important;
+  font-size: 1.92rem !important; /* Increased from 1.4rem */
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  position: relative !important;
+  top: -1px !important; /* Slight upward nudge to keep larger text centered */
+  transition: transform 0.3s ease !important;
+}
+
+.cta-split-section .cta-blue-btn:hover span {
+  transform: translateX(4px) !important;
+}
+
+.cta-split-section .cta-blue-btn::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 0% !important;
+  height: 100% !important;
+  background-color: #FD2D81 !important;
+  z-index: -1 !important;
+  transition: width 0.85s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.cta-split-section.is-visible .cta-blue-btn:hover,
+.cta-split-section .cta-blue-btn:hover,
+.cta-split-section .cta-blue-btn:focus {
+  color: #ffffff !important; /* Keeps text readable against the pink hover background */
+  text-decoration: none !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 20px rgba(76, 29, 149, 0.28) !important;
+  transition-delay: 0ms !important;
+}
+
+.cta-split-section .cta-blue-btn:hover::before,
+.cta-split-section .cta-blue-btn:focus::before {
+  width: 100% !important;
+}
+
+.cta-image-wrap {
+overflow: hidden;
+border-radius: 18px;
+border: 3px solid #ffffff;
+box-shadow: 0 14px 34px rgba(173, 86, 196, 0.18);
+opacity: 0;
+transform: scale(0.88);
+transition: opacity 1.3s cubic-bezier(0.22, 1, 0.36, 1),
+transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cta-split-section.is-visible .cta-image-wrap {
+opacity: 1;
+transform: scale(1);
+transition-delay: 200ms;
+}
+@keyframes gentleZoomInOut {
+0% { transform: scale(1); }
+50% { transform: scale(1.07); }
+100% { transform: scale(1); }
+}
+.cta-image-wrap img {
+width: 100%;
+height: 380px;
+object-fit: cover;
+object-position: center 20%;
+display: block;
+will-change: transform;
+}
+.cta-split-section.is-visible .cta-image-wrap img {
+animation: gentleZoomInOut 7s ease-in-out infinite;
+}
+.cta-image-wrap:hover img {
+animation-play-state: paused;
+transform: scale(1.08);
+transition: transform 0.5s ease;
+}
+/* =========================================================
+13. FULL-WIDTH GOOGLE MAP + FLOATING CLINIC CARD
+========================================================= */
+.clinic-map-section {
+width: 100%;
+background-color: #f8fafc;
+border-top: 2px solid #FFC2BA;
+}
+.map-wrapper {
+position: relative;
+width: 100%;
+height: 440px;
+overflow: hidden;
+padding: 0;
+margin: 0;
+}
+.map-wrapper iframe {
+width: 100%;
+height: 100%;
+border: 0;
+display: block;
+}
+.map-info-card {
+position: absolute !important;
+top: 0px !important;
+left: 0px !important;
+right: auto !important;
+bottom: auto !important;
+margin: 0 !important;
+transform: none !important;
+z-index: 10 !important;
+background: #ffffff !important;
+opacity: 1 !important;
+border: 1.5px solid #FFC2BA;
+border-radius: 12px;
+padding: 18px 20px;
+width: 356px !important;
+min-height: 248px;
+max-width: calc(100% - 20px);
+box-shadow: 0 8px 24px rgba(59, 23, 71, 0.16);
+}
+.map-info-card h3 {
+font-size: 1.1rem !important;
+font-weight: 600 !important;
+color: #0f172a;
+margin-bottom: 6px;
+}
+.map-info-card p,
+.map-rating {
+font-size: 0.85rem !important;
+color: #475569;
+line-height: 1.5;
+margin-bottom: 10px;
+}
+.map-rating {
+display: flex;
+align-items: center;
+gap: 6px;
+margin-bottom: 14px;
+}
+.map-rating .score { font-weight: 600; color: #0f172a; }
+.map-rating .stars { color: #fbbc04; letter-spacing: 1px; }
+.map-rating .reviews { color: #64748b; }
+.map-open-btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+/* background-color: #AD56C4; */
+background-color: #4C1D95;
+color: #ffffff !important;
+font-size: 0.875rem !important;
+font-weight: 600 !important;
+padding: 10px 18px;
+border-radius: 10px;
+text-decoration: none;
+transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+.map-open-btn:hover {
+background-color: #FF8DA1;
+color: #0f172a !important;
+transform: translateY(-2px);
+}
+/* =========================================================
+GLOBAL CARD & SECTION TEXT ALIGNMENT RULES
+========================================================= */
+#services .container > p:not(.section-tag),
+.trusted-split-section .trusted-content p,
+.cta-split-section .cta-text p:not(:first-child) {
+width: 100% !important;
+text-align: justify !important;
+text-justify: inter-word !important;
+hyphens: none !important;
+box-sizing: border-box !important;
+}
+#why-us .why-card {
+display: flex !important;
+flex-direction: column !important;
+align-items: center !important;
+}
+#why-us .why-card .why-icon-tile {
+align-self: center !important;
+}
+#why-us .why-card h3 {
+width: 100% !important;
+text-align: center !important;
+}
+#why-us .why-card p {
+width: 100% !important;
+text-align: justify !important;
+text-justify: inter-word !important;
+hyphens: none !important;
+}
+
+
+/**************************************************************************************************/
+
+/* =========================================================
+RESPONSIVE BREAKPOINTS (< 992px TABLET & MOBILE STACKS)
+========================================================= */
+/* =========================================================================================================================
+   COMPLETE 6-BREAKPOINT RESPONSIVE SYSTEM (ENTIRE PAGE)
+   1. xs  (< 576px)
+   2. sm  (576px – 767.98px)
+   3. md  (768px – 991.98px)
+   4. lg  (992px – 1199.98px)
+   5. xl  (1200px – 1399.98px)
+   6. xxl (>= 1400px)
+   ========================================================================================================================= */
+
+/* ---------------------------------------------------------
+   SHARED MOBILE & TABLET STACKING / REORDERING (< 992px)
+   --------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  /* Hero */
+  .hero h1 {
+    white-space: normal !important;
+  }
+
+  .hero-google-pill {
+    margin-right: 0 !important;
+    margin-bottom: 14px !important;
+  }
+
+  .hero-actions {
+    display: flex !important;
+    width: 100% !important;
+  }
+
+ .hero .container {
+    justify-content: center !important;
+  }
+
+  .hero .hero-content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .hero .badge,
+  .hero h1,
+  .hero p {
+    text-align: center !important;
+    white-space: normal !important;
+  }
+
+  .hero-google-pill {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-bottom: 14px !important;
+  }
+
+  .hero-actions {
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+  }
+
+
+  
+  /* Feature Card: Eyebrow -> Photo -> Paragraph -> Action Link */
+  .fluent-feature-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    padding: 24px 20px !important;
+    gap: 16px !important;
+  }
+
+  .fluent-feature-text { display: contents !important; }
+  .fluent-eyebrow { order: 1 !important; margin-bottom: 2px !important; }
+  .fluent-feature-media { order: 2 !important; width: 100% !important; }
+  .fluent-feature-text .hero-lead-desc { order: 3 !important; margin-bottom: 12px !important; }
+  .fluent-action-link { order: 4 !important; }
+
+  /* Trusted Split Section: Eyebrow -> Heading -> Collage -> Paragraphs -> Button */
+  .trusted-split-section { padding: 56px 0 !important; }
+  .trusted-split-section .trusted-split-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 22px !important;
+  }
+
+  .trusted-content {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .trusted-split-section .trusted-content { display: contents !important; }
+  .trusted-split-section .trusted-eyebrow { order: 1 !important; text-align: center !important; width: 100% !important; margin-bottom: -10px !important; }
+  .trusted-split-section .trusted-content h2 { order: 2 !important; text-align: center !important; width: 100% !important; margin-bottom: 4px !important; }
+  .trusted-split-section .trusted-collage { order: 3 !important; width: 100% !important; margin: 0 auto 8px !important; padding-right: 0 !important; }
+  .trusted-split-section .trusted-content p:nth-of-type(1) { order: 4 !important; margin-bottom: 0 !important; }
+  .trusted-split-section .trusted-content p:nth-of-type(2) { order: 5 !important; margin-bottom: 8px !important; }
+  .trusted-split-section .trusted-book-btn { order: 6 !important; align-self: center !important; }
+
+  /* Why Choose 8-Feature Split: Heading -> Image -> Single White Card */
+  .why-choose-split-section .why-choose-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+  }
+
+  .why-choose-split-section .why-choose-content {
+    display: contents !important;
+  }
+
+  .why-choose-split-section .why-choose-title {
+    order: 1 !important;
+    width: 100% !important;
+    text-align: center !important;
+    margin-bottom: 4px !important;
+  }
+
+  .why-choose-split-section .why-choose-media {
+    order: 2 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 300px !important;
+    min-height: 300px !important;
+    max-height: 360px !important;
+    margin-top: 0 !important;
+    position: relative !important;
+    overflow: hidden !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .why-choose-split-section .why-choose-media img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .why-choose-split-section .why-choose-list {
+    order: 3 !important;
+    width: 100% !important;
+  }
+
+  /* CTA Split Section: Tag -> Heading -> Image -> Paragraph -> Button */
+  .cta-split-section { padding: 56px 0 !important; }
+  .cta-split-section .cta-split-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 18px !important;
+  }
+
+  .cta-split-section .cta-text { display: contents !important; }
+  .cta-split-section .cta-text .section-tag,
+  .cta-split-section .cta-text p:first-child { order: 1 !important; margin-bottom: 0 !important; text-align: center !important; }
+  .cta-split-section .cta-text h2 { order: 2 !important; margin-bottom: 4px !important; text-align: center !important; }
+  .cta-split-section .cta-image-wrap { order: 3 !important; width: 100% !important; margin: 4px auto !important; }
+  .cta-split-section .cta-text p:not(:first-child) { order: 4 !important; margin-bottom: 12px !important; }
+  .cta-split-section .cta-text .cta-blue-btn { order: 5 !important; align-self: center !important; }
+}
+
+/* =========================================================
+   1. EXTRA SMALL SCREENS (xs: < 576px)
+   ========================================================= */
+@media (max-width: 575.98px) {
+  .stats-grid .container,
+  .fluent-feature-section .container,
+  #services .container,
+  .trusted-split-section .container,
+  .why-smilecare .container,
+  .why-choose-split-section .why-choose-grid,
+  .testimonials-section .container,
+  .work-process-section .container,
+  .cta-split-section .container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: auto !important;
+    padding: 40px 0 48px !important;
+    background-image:
+      linear-gradient(180deg, rgba(28, 20, 32, 0.84) 0%, rgba(28, 20, 32, 0.72) 55%, rgba(28, 20, 32, 0.52) 100%),
+      url('/images/hero-family.webp') !important;
+    background-position: 72% 18% !important;
+  }
+  .hero .container { padding: 0 16px !important; }
+  .hero .badge { font-size: 0.95rem !important; }
+  .hero h1 { font-size: 1.65rem !important; line-height: 1.15 !important; text-align: center;}
+  .hero p { font-size: 1.02rem !important; line-height: 1.55 !important;text-align: center; }
+
+  /* Stats Strip */
+  .stats-grid { padding: 20px 0 !important; }
+  .stats-inner {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+  }
+  .stat-box strong { font-size: 1.35rem !important; }
+  .stat-box span { font-size: 0.72rem !important; display: block !important; }
+
+  /* Feature Card */
+  .fluent-feature-section { padding: 52px 0 36px !important; }
+  .fluent-feature-media { height: 220px !important; }
+  .fluent-feature-section .fluent-feature-text .hero-lead-desc { font-size: 0.96rem !important; }
+
+  /* Services */
+  .section-header-block { padding: 28px 20px !important; font-size: 0.96rem; }
+  #services { padding: 44px 0 56px !important; }
+  #services .section-tag,
+  #services h2 { text-align: center !important; }
+  #services h2 { font-size: 1.4rem !important; line-height: 1.25 !important; margin-bottom: 16px !important; }
+  #services .container > p:not(.section-tag) { font-size: 0.96rem !important; }
+  .services-grid { grid-template-columns: 1fr !important; gap: 20px !important; padding-top: 32px !important; }
+  .service-card-media img { height: 190px !important; }
+
+  /* Trusted Split */
+  .trusted-split-section .trusted-content h2 { font-size: 1.45rem !important;text-align: center; }
+  .trusted-split-section .trusted-collage { min-height: 330px !important; max-width: 100% !important; }
+  .photo-frame { width: 66% !important; height: 205px !important; }
+  .trusted-split-section .trusted-content p { font-size: 0.96rem !important; }
+
+  /* Why Prem's Dental Care */
+  .why-smilecare { padding: 52px 0 !important; }
+  #why-us .why-tag,
+  #why-us h2.why-heading { text-align: center !important; }
+  #why-us h2.why-heading { font-size: 1.4rem !important; line-height: 1.25 !important; margin-bottom: 22px !important; }
+  .why-grid { grid-template-columns: 1fr !important; gap: 18px !important; }
+  #why-us .why-card { padding: 22px 18px !important; }
+  #why-us .why-card h3 { font-size: 1.15rem !important;text-align: center; }
+  #why-us .why-card p { font-size: 0.95rem !important; text-align: justify;}
+
+  /* Why Choose 8-Feature Split */
+  .why-choose-split-section { padding: 52px 0 !important; }
+  .why-choose-title { font-size: 1.45rem !important; text-align: center !important; margin-bottom: 24px !important; }
+  .why-choose-split-section .why-choose-media { height: 260px !important; min-height: 260px !important; max-height: 300px !important; }
+  .why-choose-list { padding: 18px 16px !important; border-radius: 14px !important; }
+
+  /* Testimonials */
+  .testimonials-section { padding: 52px 0 !important; }
+  #testimonials .testimonials-tag,
+  #testimonials h2.testimonials-heading { text-align: center !important; }
+  #testimonials h2.testimonials-heading { font-size: 1.4rem !important; line-height: 1.25 !important; margin-bottom: 22px !important; }
+  #testimonials .marquee-card { width: 280px !important; padding: 18px 16px !important; }
+
+  /* Way We Work */
+   .work-process-title { font-size: 1.4rem !important; line-height: 1.25 !important; margin-bottom: 28px !important; }
+  .work-steps-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 24px 12px !important; }
+  .work-step::after { display: none !important; }
+  .step-circle { width: 68px !important; height: 68px !important; margin-bottom: 12px !important; }
+  .step-circle svg { width: 26px !important; height: 26px !important; }
+  .step-badge-text { font-size: 0.92rem !important; }
+  .work-step p { font-size: 0.84rem !important; line-height: 1.45 !important; max-width: 100% !important; }
+  .work-process-section {background-color: #faf6fb !important;border-top: 1px solid rgba(173, 86, 196, 0.14) !important;padding: 52px 0 !important;
+  }
+
+  /* CTA Split */
+  .cta-split-section .cta-text h2 { font-size: 1.45rem !important; text-align: center;}
+  .cta-split-section .cta-image-wrap { max-width: 100% !important; }
+.cta-split-section .cta-image-wrap img { height: 240px !important; }
+.cta-split-section .cta-text p:not(:first-child) { max-width: 100% !important; font-size: 0.96rem !important; }
+.cta-split-section .cta-blue-btn { height: 38px !important; padding: 0 18px !important; font-size: 0.85rem !important; border-radius: 10px !important; }
+.cta-split-section .cta-blue-btn span { font-size: 1.25rem !important; }
+/* Map */
+.clinic-map-section .map-wrapper { height: 430px !important; }
+.clinic-map-section .map-info-card {
+top: 0px !important;
+left: 0px !important;
+width: 272px !important;
+max-width: calc(100% - 16px) !important;
+padding: 12px 14px !important;
+min-height: 200px !important;
+}
+.clinic-map-section .map-info-card h3 { font-size: 0.92rem !important; margin-bottom: 4px !important; }
+.clinic-map-section .map-info-card p { font-size: 0.74rem !important; line-height: 1.38 !important; margin-bottom: 6px !important; }
+.clinic-map-section .map-rating { font-size: 0.72rem !important; margin-bottom: 8px !important; }
+.clinic-map-section .map-open-btn { padding: 6px 12px !important; font-size: 0.75rem !important; border-radius: 8px !important; }
+}
+/* =========================================================
+2. SMALL SCREENS (sm: 576px – 767.98px)
+========================================================= */
+@media (min-width: 576px) and (max-width: 767.98px) {
+.stats-grid .container,
+.fluent-feature-section .container,
+#services .container,
+.trusted-split-section .container,
+.why-smilecare .container,
+.why-choose-split-section .why-choose-grid,
+.testimonials-section .container,
+.work-process-section .container,
+.cta-split-section .container {
+padding-left: 24px !important;
+padding-right: 24px !important;
+}
+/* Hero */
+.hero {
+min-height: 520px !important;
+padding: 48px 0 !important;
+background-image:
+linear-gradient(95deg, rgba(28, 20, 32, 0.82) 0%, rgba(28, 20, 32, 0.64) 55%, rgba(28, 20, 32, 0.30) 100%),
+url('/images/hero-family.webp') !important;
+background-position: 68% 20% !important;
+}
+.hero .container { padding: 0 24px !important; }
+.hero h1 { font-size: 1.95rem !important;text-align: center; }
+.hero p { font-size: 1.1rem !important;text-align:center; }
+/* Stats Strip */
+.stat-box strong { font-size: 1.55rem !important; }
+.stat-box span { font-size: 0.85rem !important; }
+/* Feature Card */
+.fluent-feature-section { padding: 64px 0 40px !important; }
+.fluent-feature-media { height: 260px !important; }
+/* Services */
+#services { padding: 48px 0 64px !important; }
+.services-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 20px !important; padding-top: 38px !important; }
+.service-card-media img { height: 180px !important; }
+/* Trusted Split */
+.trusted-split-section .trusted-collage { min-height: 370px !important; max-width: 480px !important; }
+.photo-frame { width: 64% !important; height: 230px !important; }
+/* Why Prem's Dental Care */
+.why-smilecare { padding: 60px 0 !important; }
+.why-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 20px !important; }
+#why-us .why-card { padding: 24px 20px !important; }
+#why-us .why-card h3 { font-size: 1.18rem !important; text-align: center;}
+#why-us .why-card p { font-size: 0.98rem !important;text-align: justify; }
+/* Why Choose 8-Feature Split */
+.why-choose-split-section { padding: 60px 0 !important; }
+.why-choose-title { font-size: 1.75rem !important; text-align: center !important; }
+.why-choose-split-section .why-choose-media { height: 320px !important; min-height: 320px !important; max-height: 360px !important; }
+/* Testimonials */
+.testimonials-section { padding: 60px 0 !important; }
+.marquee-card { width: 350px !important; padding: 22px !important; }
+/* Way We Work */
+.work-process-section { padding: 60px 0 !important; }
+.work-process-title { font-size: 1.75rem !important; margin-bottom: 36px !important; }
+.work-steps-grid { grid-template-columns: repeat(3, 1fr) !important; row-gap: 32px !important; column-gap: 14px !important; }
+.work-step::after { display: none !important; }
+.step-circle { width: 74px !important; height: 74px !important; margin-bottom: 14px !important; }
+.step-circle svg { width: 28px !important; height: 28px !important; }
+/* CTA Split */
+.cta-split-section .cta-image-wrap { max-width: 480px !important; }
+.cta-split-section .cta-image-wrap img { height: 280px !important; }
+.cta-split-section .cta-text p:not(:first-child) { max-width: 500px !important; font-size: 1rem !important; }
+.cta-split-section .cta-blue-btn { height: 40px !important; padding: 0 20px !important; font-size: 0.88rem !important; border-radius: 10px !important; }
+.cta-split-section .cta-blue-btn span { font-size: 1.3rem !important; }
+/* Map */
+.clinic-map-section .map-wrapper { height: 440px !important; }
+.clinic-map-section .map-info-card { top: 0px !important; left: 0px !important; width: 285px !important; padding: 14px 18px !important; min-height: auto !important; }
+.clinic-map-section .map-open-btn { padding: 7px 14px !important; font-size: 0.8rem !important; }
+}
+/* =========================================================
+3. MEDIUM SCREENS (md: 768px – 991.98px)
+========================================================= */
+@media (min-width: 768px) and (max-width: 991.98px) {
+.stats-grid .container,
+.fluent-feature-section .container,
+#services .container,
+.trusted-split-section .container,
+.why-smilecare .container,
+.why-choose-split-section .why-choose-grid,
+.testimonials-section .container,
+.work-process-section .container,
+.cta-split-section .container {
+padding-left: 32px !important;
+padding-right: 32px !important;
+}
+/* Hero */
+.hero {
+min-height: 560px !important;
+padding: 56px 0 !important;
+background-image:
+linear-gradient(90deg, rgba(35, 28, 38, 0.80) 0%, rgba(35, 28, 38, 0.54) 52%, rgba(35, 28, 38, 0.18) 100%),
+url('/images/hero-family.webp') !important;
+background-position: 62% 20% !important;
+}
+.hero .container { padding: 0 32px !important; }
+.hero h1 { font-size: 2.2rem !important; text-align: center;}
+/* Feature Card */
+.fluent-feature-section { padding: 72px 0 44px !important; }
+.fluent-feature-media { height: 290px !important; }
+/* Services */
+.services-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 22px !important; padding-top: 44px !important; }
+.service-card-media img { height: 205px !important; }
+/* Trusted Split */
+.trusted-split-section .trusted-collage { min-height: 410px !important; max-width: 540px !important; }
+.photo-frame { width: 62% !important; height: 255px !important; }
+/* Why Prem's Dental Care */
+.why-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 22px !important; }
+/* Why Choose 8-Feature Split */
+.why-choose-split-section { padding: 68px 0 !important; }
+.why-choose-split-section .why-choose-media { height: 360px !important; min-height: 360px !important; max-height: 420px !important; }
+/* Testimonials */
+.marquee-card { width: 400px !important; padding: 24px !important; }
+/* Way We Work */
+.work-process-section { padding: 68px 0 !important; }
+.work-process-title { font-size: 2rem !important; margin-bottom: 44px !important; }
+.work-steps-grid {
+grid-template-columns: repeat(3, 1fr) !important;
+row-gap: 40px !important;
+column-gap: 18px !important;
+}
+.work-step:not(:last-child)::after {
+top: 40px !important;
+left: calc(50% + 46px) !important;
+width: calc(100% - 76px) !important;
+}
+.work-step:nth-child(3)::after { display: none !important; }
+.step-circle { width: 80px !important; height: 80px !important; margin-bottom: 16px !important; }
+.step-circle svg { width: 32px !important; height: 32px !important; }
+.work-step p { font-size: 0.9rem !important; max-width: 195px !important; }
+/* CTA Split */
+.cta-split-section .cta-image-wrap { max-width: 560px !important; }
+.cta-split-section .cta-image-wrap img { height: 310px !important; }
+.cta-split-section .cta-text p:not(:first-child) { max-width: 560px !important; font-size: 1.05rem !important; }
+.cta-split-section .cta-blue-btn { height: 42px !important; padding: 0 22px !important; font-size: 0.9rem !important; border-radius: 11px !important; }
+/* Map */
+.clinic-map-section .map-wrapper { height: 450px !important; }
+.clinic-map-section .map-info-card { top: 0px !important; left: 0px !important; width: 300px !important; padding: 16px 20px !important; }
+.clinic-map-section .map-open-btn { padding: 8px 16px !important; font-size: 0.84rem !important; }
+}
+/* =========================================================
+4. LARGE SCREENS (lg: 992px – 1199.98px)
+========================================================= */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+.stats-grid .container,
+.fluent-feature-section .container,
+#services .container,
+.trusted-split-section .container,
+.why-smilecare .container,
+.why-choose-split-section .why-choose-grid,
+.testimonials-section .container,
+.work-process-section .container,
+.cta-split-section .container {
+padding-left: 40px !important;
+padding-right: 40px !important;
+}
+/* Hero */
+.hero {
+min-height: calc(100vh - 110px) !important;
+padding: 44px 36px 0 !important;
+background-image:
+linear-gradient(90deg, rgba(35, 28, 38, 0.76) 0%, rgba(35, 28, 38, 0.45) 48%, rgba(35, 28, 38, 0.10) 100%),
+url('/images/hero-family.webp') !important;
+background-position: 56% 20% !important;
+}
+/* Feature Card */
+.fluent-feature-card { gap: 28px !important; padding: 24px 24px 24px 32px !important; }
+.fluent-feature-media { height: 290px !important; }
+/* Services & Why Cards */
+.services-grid,
+.why-grid {
+grid-template-columns: repeat(4, 1fr) !important;
+gap: 18px !important;
+}
+.service-card-media img { height: 185px !important; }
+.service-info { padding: 18px 16px 20px !important; }
+.service-info h3 { font-size: 1.2rem !important;text-align: center; }
+#why-us .why-card { padding: 22px 18px 24px !important; }
+#why-us .why-card h3 { font-size: 1.12rem !important; }
+#why-us .why-card p { font-size: 0.95rem !important;text-align: justify; }
+/* Trusted Split */
+.trusted-split-grid { gap: 36px !important; }
+.trusted-content h2 {
+font-size: clamp(1.5rem, 2vw, 1.95rem) !important;text-align: center;
+white-space: nowrap !important;
+}
+.trusted-collage { min-height: 410px !important; }
+.photo-frame { height: 255px !important; }
+/* Why Choose 8-Feature Split (Desktop Height Sync) */
+.why-choose-split-section .why-choose-grid { gap: 32px !important; }
+.why-choose-split-section .why-choose-media {
+align-self: stretch !important;
+margin-top: 84px !important;
+height: auto !important;
+min-height: 0 !important;
+max-height: none !important;
+}
+/* Testimonials */
+.marquee-card { width: 440px !important; padding: 28px !important; }
+/* Way We Work */
+.work-process-section { padding: 76px 0 !important; }
+.work-steps-grid { grid-template-columns: repeat(6, 1fr) !important; gap: 10px !important; }
+.work-step:not(:last-child)::after {
+top: 38px !important;
+left: calc(50% + 42px) !important;
+width: calc(100% - 74px) !important;
+}
+.step-circle { width: 76px !important; height: 76px !important; margin-bottom: 16px !important; }
+.step-circle svg { width: 30px !important; height: 30px !important; }
+.step-badge-text { font-size: 0.96rem !important; }
+.work-step p { font-size: 0.85rem !important; line-height: 1.48 !important; max-width: 145px !important; }
+/* CTA Split */
+.cta-split-section { padding: 84px 0 !important; }
+.cta-split-section .cta-split-grid {
+display: grid !important;
+grid-template-columns: 1fr 1.15fr !important;
+gap: 40px !important;
+align-items: center !important;
+}
+.cta-split-section .cta-text { display: block !important; text-align: left !important; }
+.cta-split-section .cta-text p:not(:first-child) { max-width: 460px !important; font-size: 1.05rem !important; }
+.cta-split-section .cta-blue-btn { height: 42px !important; padding: 0 22px !important; font-size: 0.9rem !important; border-radius: 11px !important; }
+.cta-split-section .cta-image-wrap img { height: 340px !important; }
+/* Map */
+.clinic-map-section .map-wrapper { height: 450px !important; }
+.clinic-map-section .map-info-card { top: 0px !important; left: 0px !important; width: 300px !important; padding: 18px 22px !important; }
+.clinic-map-section .map-open-btn { padding: 9px 18px !important; font-size: 0.86rem !important; }
+}
+/* =========================================================
+5. EXTRA LARGE SCREENS (xl: 1200px – 1399.98px)
+========================================================= */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+.stats-grid .container,
+.fluent-feature-section .container,
+#services .container,
+.trusted-split-section .container,
+.why-smilecare .container,
+.why-choose-split-section .why-choose-grid,
+.testimonials-section .container,
+.work-process-section .container,
+.cta-split-section .container {
+padding-left: 50px !important;
+padding-right: 50px !important;
+}
+/* Hero */
+.hero {
+padding: 44px 56px 0 !important;
+background-image:
+linear-gradient(90deg, rgba(35, 28, 38, 0.72) 0%, rgba(35, 28, 38, 0.42) 45%, rgba(35, 28, 38, 0.08) 100%),
+url('/images/hero-family.webp') !important;
+background-position: center 20% !important;
+}
+/* Feature Card */
+.fluent-feature-media { height: 320px !important; }
+/* Services & Why Cards */
+.services-grid,
+.why-grid {
+grid-template-columns: repeat(4, 1fr) !important;
+gap: 24px !important;
+}
+.service-card-media img { height: 205px !important; }
+#why-us .why-card { padding: 24px 22px 26px !important; }
+#why-us .why-card h3 { font-size: 1.18rem !important;text-align: center; }
+#why-us .why-card p { font-size: 0.98rem !important;text-align: justify; }
+/* Trusted Split */
+.trusted-split-grid { gap: 56px !important; }
+.trusted-collage { min-height: 460px !important; }
+.photo-frame { height: 285px !important; }
+/* Why Choose 8-Feature Split (Desktop Height Sync) */
+.why-choose-split-section .why-choose-grid { gap: 48px !important; }
+.why-choose-split-section .why-choose-media {
+align-self: stretch !important;
+margin-top: 90px !important;
+height: auto !important;
+min-height: 0 !important;
+max-height: none !important;
+}
+/* Testimonials */
+.marquee-card { width: 460px !important; padding: 30px !important; }
+/* Way We Work */
+.work-process-section { padding: 84px 0 !important; }
+.work-steps-grid { grid-template-columns: repeat(6, 1fr) !important; gap: 16px !important; }
+.work-step:not(:last-child)::after {
+top: 43px !important;
+left: calc(50% + 50px) !important;
+width: calc(100% - 84px) !important;
+}
+.step-circle { width: 86px !important; height: 86px !important; }
+.work-step p { font-size: 0.92rem !important; max-width: 175px !important; }
+/* CTA Split */
+.cta-split-section { padding: 96px 0 !important; }
+.cta-split-section .cta-split-grid { gap: 56px !important; }
+.cta-split-section .cta-text p:not(:first-child) { max-width: 500px !important; font-size: 1.1rem !important; }
+.cta-split-section .cta-blue-btn { height: 44px !important; padding: 0 24px !important; border-radius: 12px !important; }
+.cta-split-section .cta-image-wrap img { height: 380px !important; }
+/* Map */
+.clinic-map-section .map-wrapper { height: 460px !important; }
+.clinic-map-section .map-info-card { top: 0px !important; left: 0px !important; width: 320px !important; padding: 20px 24px !important; }
+}
+/* =========================================================
+6. EXTRA EXTRA LARGE SCREENS (xxl: >= 1400px)
+========================================================= */
+@media (min-width: 1400px) {
+.stats-grid .container,
+.fluent-feature-section .container,
+#services .container,
+.trusted-split-section .container,
+.why-smilecare .container,
+.why-choose-split-section .why-choose-grid,
+.testimonials-section .container,
+.work-process-section .container,
+.cta-split-section .container {
+padding-left: 50px !important;
+padding-right: 50px !important;
+}
+/* Hero */
+.hero {
+padding: 44px 72px 0 !important;
+background-position: center 18% !important;
+}
+/* Feature Card */
+.fluent-feature-card { gap: 44px !important; padding: 32px 32px 32px 44px !important; }
+.fluent-feature-media { height: 350px !important; }
+/* Services & Why Cards */
+.services-grid,
+.why-grid {
+grid-template-columns: repeat(4, 1fr) !important;
+gap: 28px !important;
+}
+.service-card-media img { height: 225px !important; }
+#why-us .why-card { padding: 26px 24px 28px !important; }
+#why-us .why-card h3 { font-size: 1.22rem !important;text-align: center; }
+#why-us .why-card p { font-size: 1rem !important;text-align: justify; }
+/* Trusted Split */
+.trusted-split-grid { gap: 68px !important; }
+.trusted-collage { min-height: 490px !important; }
+.photo-frame { height: 310px !important; }
+/* Why Choose 8-Feature Split (Desktop Height Sync) */
+.why-choose-split-section .why-choose-grid { gap: 56px !important; }
+.why-choose-split-section .why-choose-media {
+align-self: stretch !important;
+margin-top: 94px !important;
+height: auto !important;
+min-height: 0 !important;
+max-height: none !important;
+}
+/* Testimonials */
+.marquee-card { width: 500px !important; padding: 32px !important; }
+/* Way We Work */
+.work-process-section { padding: 92px 0 !important; }
+.work-steps-grid { grid-template-columns: repeat(6, 1fr) !important; gap: 22px !important; }
+.work-step:not(:last-child)::after {
+top: 47px !important;
+left: calc(50% + 54px) !important;
+width: calc(100% - 92px) !important;
+}
+.step-circle { width: 94px !important; height: 94px !important; margin-bottom: 22px !important; }
+.step-circle svg { width: 38px !important; height: 38px !important; }
+.step-badge-text { font-size: 1.12rem !important; }
+.work-step p { font-size: 0.96rem !important; max-width: 195px !important; }
+/* CTA Split */
+.cta-split-section .cta-split-grid { gap: 64px !important; }
+.cta-split-section .cta-text p:not(:first-child) { max-width: 540px !important; font-size: 1.12rem !important; }
+.cta-split-section .cta-blue-btn { height: 46px !important; padding: 0 26px !important; }
+.cta-split-section .cta-image-wrap img { height: 400px !important; }
+/* Map */
+.clinic-map-section .map-wrapper { height: 480px !important; }
+.clinic-map-section .map-info-card { top: 0px !important; left: 0px !important; width: 340px !important; padding: 22px 26px !important; }
+.clinic-map-section .map-open-btn { padding: 10px 20px !important; font-size: 0.9rem !important; }
+}
+/* =========================================================
+SAFETY FALLBACK: REDUCED MOTION
+========================================================= */
+@media (prefers-reduced-motion: reduce) {
+.stats-inner,
+.fluent-feature-card,
+.service-card,
+.trusted-content *,
+.why-card,
+.cta-text,
+.work-process-title,
+.step-circle,
+.work-step p,
+.work-step::after,
+.why-choose-split-section h2,
+.why-choose-split-section .why-choose-item,
+.why-choose-split-section .why-choose-media,
+.why-choose-split-section .why-choose-media img {
+opacity: 1 !important;
+transform: none !important;
+}
+}
+
+
+
+/* Fix Microsoft Edge Mobile Emulation iframe scaling */
+.clinic-map-section,
+.clinic-map-section .map-wrapper {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+.clinic-map-section .map-wrapper iframe {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  border: 0 !important;
+  display: block !important;
+}

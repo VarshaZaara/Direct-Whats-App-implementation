@@ -1,0 +1,1639 @@
+/* =========================================================
+   UNIFIED CONTAINER: 50PX LEFT & RIGHT SPACE (ENTIRE PAGE)
+   ========================================================= */
+.legacy-bento-section .container,
+.promise-highlights-section .container,
+.why-cards-section .container,
+.generation-split-section .container,
+.showcase-cards-section .container,
+.section .container,
+.appointment-banner-section .container,
+.faq-fan-section .container {
+  width: 100%;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 50px;
+  padding-right: 50px;
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   SHARED SECTION TYPOGRAPHY & VERTICAL SPACING
+   ========================================================= */
+.promise-highlights-section,
+.why-cards-section,
+.generation-split-section,
+.showcase-cards-section,
+.section,
+.faq-fan-section {
+  width: 100%;
+  padding: 88px 0;
+  overflow: hidden;
+}
+
+.section-tag {
+  display: block;
+  color: #4C1D95;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.why-cards-section h2,
+.generation-split-section h2,
+.showcase-cards-section h2,
+.section h2,
+.faq-fan-section h2 {
+  font-size: clamp(1.75rem, 2.6vw, 2.375rem);
+  font-weight: 800;
+  color: #AD1457;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  margin-top: 0;
+  margin-bottom: 40px;
+}
+
+
+/* =========================================================
+   0A. HERO BANNER (BOTTOM-TO-TOP SCROLL & LOAD ANIMATION)
+   ========================================================= */
+.hero-img-banner {
+  position: relative;
+  width: 100%;
+  height: 390px;
+  overflow: hidden;
+  background-color: #faf6fb;
+  border-bottom: 1.5px solid #ffc2ba;
+}
+
+.hero-banner-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  display: block;
+  z-index: 1;
+}
+
+.hero-banner-overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+background: transparent !important; /* Removes the washed-out milky veil over the image */
+}
+
+.hero-banner-text {
+  max-width: 580px;
+  text-align: center;
+}
+
+.hero-banner-text h1 {
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+  font-weight: 800;
+  color: #AD1457;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin: 0 0 14px;
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-banner-sub {
+  font-size: clamp(0.92rem, 1.25vw, 1.05rem);
+  font-weight: 500;
+  color: #475569;
+  line-height: 1.65;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+              transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+
+.hero-banner-text h1.is-visible,
+.hero-banner-sub.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-banner-sub span {
+  color: #ad56c4;
+  font-weight: 800;
+  margin: 0 4px;
+}
+
+.hero-banner-sub strong {
+  color: #4c1d95;
+  font-weight: 800;
+}
+
+
+
+
+/* =========================================================
+   0B. SHATTERING POLYGON TEXT BANNER ("PREM'S DENTAL CARE")
+   ========================================================= */
+section.spark-banner-strip,
+.spark-banner-strip {
+  position: relative;
+  width: 100%;
+  height: 76px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  background: linear-gradient(135deg, #4c1d95 0%, #3b0764 55%, #ad1457 100%);
+  border-bottom: 1.5px solid #ffc2ba;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+}
+
+.shatter-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.shatter-title {
+  width: 100%;
+  margin: 0;
+  font-size: 2.35rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: #ffc2ba;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+}
+
+.shatter-word {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.shatter-char {
+  position: relative;
+  display: inline-block;
+  color: #ffc2ba;
+}
+
+.shatter-shard {
+  position: absolute;
+  inset: 0;
+  color: inherit;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: polyShatterPulse 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.shatter-stage:hover .shatter-shard {
+  animation-duration: 14s;
+}
+
+.shatter-char.is-faceted {
+  color: transparent;
+}
+
+@keyframes polyShatterPulse {
+  0%, 22% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  48%, 62% {
+    transform: translate3d(var(--tx, 8px), var(--ty, -10px), 0)
+               rotate(var(--rot, 24deg))
+               scale(0.9);
+    opacity: 0.92;
+  }
+  88%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.shatter-caption {
+  display: none;
+}
+
+/* =========================================================
+   1. OUR CLINICAL LEGACY (BENTO GRID)
+   ========================================================= */
+.legacy-bento-section {
+  width: 100%;
+  background-color: #faf6fb;
+  padding: 40px 0 56px;
+  overflow: hidden;
+}
+
+.legacy-bento-section .section-tag {
+  margin-bottom: 15px;
+  font-size: 0.84rem;
+}
+
+.legacy-bento-heading {
+  font-size: clamp(1.75rem, 2.5vw, 2.3rem);
+  font-weight: 800;
+  color:#4C1D95;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  margin: 0 0 30px 0;
+}
+
+.legacy-bento-heading .accent-word {
+  color: #AD1457;
+}
+
+.legacy-bento-grid {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+@keyframes bentoPhotoReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.bento-photo-card {
+  position: relative;
+  border-radius: 20px;
+  border: 3px solid #AD56C4;
+  background-color: #ffffff;
+  padding: 8px;
+  overflow: hidden;
+  min-height: 400px;
+  box-shadow: 0 14px 32px rgba(173, 86, 196, 0.16);
+  opacity: 0;
+  animation: bentoPhotoReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bento-photo-card:hover {
+  border-color: #FF8DA1;
+  box-shadow: 0 18px 38px rgba(173, 86, 196, 0.22);
+}
+
+.bento-photo-card img {
+  position: absolute;
+  inset: 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  border-radius: 14px;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.bento-photo-card:hover img {
+  transform: scale(1.04);
+}
+
+.bento-photo-pill {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px;
+  border-radius: 0 0 14px 14px;
+  background-color: #4c1d95;
+  color: #ffffff;
+}
+
+.pill-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.pill-metric strong {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #FFC2BA;
+  line-height: 1;
+}
+
+.pill-metric span {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.pill-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  color: #FFC2BA;
+  line-height: 1;
+}
+
+.bento-right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.bento-story-card {
+  background-color: #ffffff;
+  border: 1.5px solid #FFC2BA;
+  border-radius: 20px;
+  padding: 28px 32px;
+  box-shadow: 0 8px 22px rgba(173, 86, 196, 0.06);
+}
+
+.bento-story-card h3 {
+  font-size: clamp(1.18rem, 1.7vw, 1.42rem);
+  font-weight: 800;
+  color: #AD1457;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  margin: 0 0 14px 0;
+}
+
+.bento-story-card p {
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: #475569;
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: none;
+  margin: 0 0 14px 0;
+}
+
+.bento-story-card p:last-child {
+  margin-bottom: 0;
+}
+
+.bento-story-card p strong {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.bento-bottom-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  flex: 1;
+}
+
+.bento-stat-card {
+  background: linear-gradient(150deg, #4c1d95 0%, #3b0764 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: 0 10px 24px rgba(76, 29, 149, 0.18);
+}
+
+.bento-stat-card strong {
+  display: block;
+  font-size: clamp(1.85rem, 2.7vw, 2.4rem);
+  font-weight: 800;
+  color: #FFC2BA;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 4px;
+}
+
+.bento-stat-card p {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.55;
+  margin: 0;
+  text-align: left;
+}
+
+.bento-stat-card p strong {
+  display: inline;
+  font-size: inherit;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: normal;
+}
+
+.bento-quote-card {
+  position: relative;
+  background-color: #FFC2BA;
+  color: #AD1457;
+  border-radius: 20px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 10px 24px rgba(255, 141, 161, 0.18);
+}
+
+.quote-mark {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: #4c1d95;
+  line-height: 0.75;
+  user-select: none;
+}
+
+.quote-open {
+  margin-bottom: 4px;
+}
+
+.quote-close {
+  text-align: right;
+  margin-top: 4px;
+}
+
+.bento-quote-card p {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #1e1b4b;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-align: left;
+}
+
+/* =========================================================
+   2. WHY PATIENTS CHOOSE US (4-COLUMN FEATURE CARDS)
+   ========================================================= */
+.why-cards-section {
+  background-color: #faf6fb;
+  padding-top: 32px;
+  padding-bottom: 28px;
+}
+
+.why-cards-section h2 span {
+  color: #4c1d95;
+}
+
+.why-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.feature-highlight-card {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  align-content: flex-start;
+  column-gap: 10px;
+  row-gap: 14px;
+  text-align: left;
+  background-color: #f4e6f8;
+  border-radius: 12px;
+  border-bottom: 4px solid #AD56C4;
+  padding: 28px 22px 32px;
+  box-shadow: 0 4px 16px rgba(173, 86, 196, 0.07);
+  opacity: 0;
+  transform: translateX(90px);
+  transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease,
+              border-bottom-color 0.3s ease;
+}
+
+.feature-highlight-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, #ead1f3 0%, #dfc0ec 100%);
+  z-index: -1;
+  transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.feature-highlight-card:hover::before {
+  height: 100%;
+}
+
+.feature-highlight-card.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.feature-highlight-card:nth-child(1).is-visible { transition-delay: 0.1s; }
+.feature-highlight-card:nth-child(2).is-visible { transition-delay: 0.25s; }
+.feature-highlight-card:nth-child(3).is-visible { transition-delay: 0.4s; }
+.feature-highlight-card:nth-child(4).is-visible { transition-delay: 0.55s; }
+
+.feature-highlight-card.is-visible:hover {
+  transform: translateY(-6px);
+  border-bottom-color: #FF8DA1;
+  box-shadow: 0 14px 28px rgba(173, 86, 196, 0.16);
+  transition-delay: 0s !important;
+}
+
+.feature-circle-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #AD56C4;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  flex-shrink: 0;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.feature-highlight-card:hover .feature-circle-icon {
+  background-color: #FF8DA1;
+  color: #0f172a;
+  transform: scale(1.06);
+}
+
+.feature-circle-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Card container: icon + single-line heading on top, paragraph below */
+/* =========================================================
+   SINGLE-LINE BERRY HEADING NEXT TO ICON (ALL SCREEN SIZES)
+   ========================================================= */
+.why-cards-section .feature-highlight-card {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  align-content: flex-start !important;
+  column-gap: 8px !important;
+  row-gap: 14px !important;
+  padding: 24px 14px 28px !important;
+}
+
+.why-cards-section .feature-circle-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  flex: 0 0 32px !important;
+  margin: 0 !important;
+}
+
+.why-cards-section .feature-circle-icon svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.why-cards-section .feature-highlight-card h3 {
+  display: inline-block !important;
+  width: auto !important;
+  max-width: calc(100% - 40px) !important;
+  flex: 0 0 auto !important;
+  text-align: left !important;
+  color: #AD1457 !important;
+  font-size: clamp(0.95rem, 1.12vw, 1.18rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.025em !important;
+  white-space: nowrap !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.why-cards-section .feature-highlight-card h3 br {
+  display: none !important;
+}
+
+.why-cards-section .feature-highlight-card p {
+  width: 100% !important;
+  flex: 0 0 100% !important;
+  margin-top: 2px !important;
+  text-align: justify !important;
+}
+
+
+/* =========================================================
+3. CLINIC PROMISE & 4 DUOTONE ICON HIGHLIGHTS
+========================================================= */
+.promise-highlights-section {
+background-color: #faf6fb;
+padding-top: 80px;
+padding-bottom: 90px;
+}
+.promise-highlights-grid {
+display: grid;
+grid-template-columns: 1.05fr 0.95fr;
+gap: 72px;
+align-items: center;
+background-color: #ffffff;
+border: 1.5px solid #FFC2BA;
+border-radius: 20px;
+padding: 52px 56px;
+box-shadow: 0 10px 30px rgba(173, 86, 196, 0.08);
+box-sizing: border-box;
+}
+.promise-statement {
+padding-left: 12px;
+}
+.promise-statement h2 {
+font-size: clamp(1.45rem, 2.15vw, 1.95rem);
+font-weight: 500;
+color: #1e293b;
+line-height: 1.55;
+letter-spacing: -0.015em;
+margin: 0;
+max-width: 540px;
+text-align: justify;
+text-justify: inter-word;
+hyphens: none;
+}
+.promise-features-list {
+display: flex;
+flex-direction: column;
+gap: 32px;
+}
+.promise-feature-row {
+display: flex;
+align-items: center;
+gap: 24px;
+transition: transform 0.25s ease;
+}
+.promise-feature-row:hover {
+transform: translateX(6px);
+}
+.promise-duotone-icon {
+width: 48px;
+height: 48px;
+min-width: 48px;
+color: #AD56C4;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+transition: transform 0.3s ease, color 0.3s ease;
+}
+.promise-feature-row:hover .promise-duotone-icon {
+transform: scale(1.08);
+color: #8e3ba6;
+}
+.promise-duotone-icon svg {
+width: 44px;
+height: 44px;
+}
+.promise-feature-row span {
+font-size: 1.04rem;
+font-weight: 500;
+color: #334155;
+line-height: 1.48;
+letter-spacing: 0.005em;
+}
+/* =========================================================
+4. COMPLETE FAMILY DENTISTRY — 2-COLUMN SPLIT
+========================================================= */
+.generation-split-section {
+background-color: #ffffff;
+}
+.generation-split-grid {
+display: grid;
+grid-template-columns: 1.1fr 0.9fr;
+gap: 56px;
+align-items: center;
+}
+.generation-content h2 {
+margin-bottom: 18px;
+}
+.generation-content p {
+font-size: 1.12rem;
+font-weight: 400;
+color: #475569;
+line-height: 1.72;
+letter-spacing: 0.01em;
+text-align: justify;
+text-justify: inter-word;
+hyphens: none;
+margin: 0 0 16px 0;
+}
+.generation-content p:last-child {
+margin-bottom: 0;
+}
+.generation-media {
+position: relative;
+width: 100%;
+height: 360px;
+border-radius: 22px;
+border: 3px solid #AD56C4;
+background-color: #ffffff;
+padding: 6px;
+box-shadow: 0 14px 32px rgba(173, 86, 196, 0.16);
+overflow: hidden;
+box-sizing: border-box;
+opacity: 0;
+transform: translateY(28px) scale(0.95);
+transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+border-color 0.3s ease,
+box-shadow 0.3s ease;
+}
+.generation-media.is-visible {
+opacity: 1;
+transform: translateY(0) scale(1);
+}
+.generation-media:hover {
+border-color: #FF8DA1;
+box-shadow: 0 18px 38px rgba(173, 86, 196, 0.22);
+}
+.generation-media img {
+width: 100%;
+height: 100%;
+border-radius: 15px;
+object-fit: cover;
+object-position: center 20%;
+display: block;
+transition: transform 0.6s ease;
+}
+.generation-media:hover img {
+transform: scale(1.04);
+}
+/* =========================================================
+5. GOLD-STANDARD PROTOCOLS — 3-COLUMN SHOWCASE CARDS
+========================================================= */
+.showcase-cards-section {
+width: 100%;
+background-color: #FAF6FB;
+padding: 88px 0;
+overflow: hidden;
+}
+.showcase-cards-section .section-tag,
+.showcase-cards-section h2 {
+text-align: center;
+}
+.showcase-grid-3 {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 20px;
+max-width: 1120px;
+margin: 0 auto;
+align-items: stretch;
+}
+.showcase-card {
+position: relative;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+min-height: 350px;
+border-radius: 22px;
+padding: 20px 24px 0 24px;
+color: #ffffff;
+overflow: hidden;
+box-shadow: 0 12px 28px rgba(15, 23, 42, 0.11);
+transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.showcase-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 18px 36px rgba(173, 86, 196, 0.22);
+}
+.showcase-card--purple {
+background: linear-gradient(155deg, #AD56C4 0%, #6b21a8 100%);
+}
+.showcase-card--plum {
+background: linear-gradient(155deg, #4C1D95 0%, #2e1065 100%);
+}
+.showcase-card--berry {
+background: linear-gradient(155deg, #be185d 0%, #701a75 100%);
+}
+.showcase-card-body {
+position: relative;
+z-index: 2;
+width: 100%;
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+}
+.showcase-pill {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 7px;
+padding: 5px 12px;
+border-radius: 999px;
+background-color: rgba(255, 255, 255, 0.16);
+backdrop-filter: blur(6px);
+color: #ffffff;
+font-size: 0.68rem;
+font-weight: 800;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+margin: 0 auto 10px auto;
+}
+.showcase-pill .pill-dot {
+width: 6px;
+height: 6px;
+border-radius: 50%;
+background-color: #FFC2BA;
+}
+.showcase-card h3 {
+width: 100%;
+font-size: clamp(1.3rem, 1.7vw, 1.55rem);
+font-weight: 800;
+text-align: center;
+color: #ffffff;
+line-height: 1.2;
+letter-spacing: -0.02em;
+margin: 0 0 6px 0;
+}
+.showcase-card p {
+width: 100%;
+font-size: 0.88rem;
+font-weight: 400;
+color: rgba(255, 255, 255, 0.88);
+line-height: 1.55;
+padding: 4px;
+margin: 0 0 14px 0;
+text-align: justify;
+text-justify: inter-word;
+hyphens: none;
+}
+.showcase-btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+padding: 9px 18px;
+border-radius: 999px;
+background-color: #FFC2BA;
+color: #4C1D95;
+font-size: 0.82rem;
+font-weight: 800;
+text-decoration: none;
+border: none;
+cursor: pointer;
+box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+transition: background-color 0.25s ease, transform 0.25s ease;
+}
+.showcase-btn:hover {
+background-color: #ffffff;
+color: #4C1D95;
+transform: translateY(-2px);
+}
+.showcase-card-visual {
+position: relative;
+z-index: 1;
+align-self: flex-end;
+width: 48%;
+height: 140px;
+margin-top: -12px;
+margin-right: -10px;
+margin-bottom: -12px;
+border-radius: 16px 16px 0 0;
+border: 4px solid #0f172a;
+border-bottom: none;
+background-color: #ffffff;
+overflow: hidden;
+transform: rotate(-6deg);
+transform-origin: bottom right;
+box-shadow: -8px 8px 22px rgba(15, 23, 42, 0.28);
+transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.showcase-card:hover .showcase-card-visual {
+transform: rotate(-3deg) translateY(-5px);
+}
+.showcase-card-visual img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+}
+/* =========================================================
+6. CTA BANNER: COMPACT CONTAINED BOX
+========================================================= */
+.appointment-banner-section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 88px 0;
+  overflow: hidden;
+}
+
+.appointment-banner-box {
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #AD56C4 0%, #9333EA 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 58px 24px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 18px 40px rgba(173, 86, 196, 0.22);
+}
+
+.appointment-banner-content {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.appointment-banner-content h2 {
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 800;
+  text-align: center;
+  color: #ffffff;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px 0;
+}
+
+.appointment-banner-content p {
+  font-size: 0.98rem;
+  font-weight: 400;
+  color: #f8fafc;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  text-align: center;
+  margin: 0 0 26px 0;
+}
+
+.appointment-banner-content p span {
+  color: #FFC2BA;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: default;
+}
+
+.appointment-banner-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 32px;
+  border-radius: 999px;
+  background-color: #FF8DA1;
+  color: #4C1D95;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  border: 2px solid transparent;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
+  transition: background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.appointment-banner-btn:hover,
+.appointment-banner-btn:focus {
+  background-color: #ffffff;
+  color: #AD56C4;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+  outline: none;
+}
+
+/* =========================================================
+7. FANNED CARD DECK — PATIENT FAQS
+========================================================= */
+.faq-fan-section {
+background-color: #fff5f7;
+padding: 88px 0 110px;
+}
+.faq-fan-section .section-tag,
+.faq-fan-section h2 {
+text-align: center;
+}
+.faq-fan-deck {
+position: relative;
+width: 100%;
+height: 430px;
+display: flex;
+align-items: center;
+justify-content: center;
+margin-top: 24px;
+}
+.faq-fan-card {
+position: absolute;
+width: 300px;
+min-height: 350px;
+background: linear-gradient(160deg, #ffffff 0%, #faf6fb 100%);
+border: 3px solid #ffffff;
+outline: 1.5px solid #FFC2BA;
+border-radius: 22px;
+padding: 28px 24px;
+box-shadow: 0 14px 32px rgba(173, 86, 196, 0.14);
+cursor: pointer;
+transform-origin: bottom center;
+transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+box-shadow 0.35s ease,
+outline-color 0.35s ease,
+background 0.35s ease;
+user-select: none;
+}
+.faq-fan-card:nth-child(1) { transform: translateX(-340px) translateY(38px) rotate(-18deg); z-index: 1; }
+.faq-fan-card:nth-child(2) { transform: translateX(-205px) translateY(16px) rotate(-11deg); z-index: 2; }
+.faq-fan-card:nth-child(3) { transform: translateX(-70px) translateY(4px) rotate(-4deg); z-index: 3; }
+.faq-fan-card:nth-child(4) { transform: translateX(65px) translateY(0px) rotate(3deg); z-index: 5; }
+.faq-fan-card:nth-child(5) { transform: translateX(200px) translateY(14px) rotate(10deg); z-index: 4; }
+.faq-fan-card:nth-child(6) { transform: translateX(335px) translateY(36px) rotate(17deg); z-index: 2; }
+.faq-fan-card:hover,
+.faq-fan-card.is-active {
+z-index: 20 !important;
+outline-color: #AD56C4;
+background: #ffffff;
+box-shadow: 0 24px 48px rgba(173, 86, 196, 0.28);
+}
+.faq-fan-card:nth-child(1):hover, .faq-fan-card:nth-child(1).is-active { transform: translateX(-340px) translateY(-18px) rotate(0deg) scale(1.05); }
+.faq-fan-card:nth-child(2):hover, .faq-fan-card:nth-child(2).is-active { transform: translateX(-205px) translateY(-18px) rotate(0deg) scale(1.05); }
+.faq-fan-card:nth-child(3):hover, .faq-fan-card:nth-child(3).is-active { transform: translateX(-70px) translateY(-18px) rotate(0deg) scale(1.05); }
+.faq-fan-card:nth-child(4):hover, .faq-fan-card:nth-child(4).is-active { transform: translateX(65px) translateY(-18px) rotate(0deg) scale(1.05); }
+.faq-fan-card:nth-child(5):hover, .faq-fan-card:nth-child(5).is-active { transform: translateX(200px) translateY(-18px) rotate(0deg) scale(1.05); }
+.faq-fan-card:nth-child(6):hover, .faq-fan-card:nth-child(6).is-active { transform: translateX(335px) translateY(-18px) rotate(0deg) scale(1.05); }
+.faq-fan-badge {
+display: inline-block;
+padding: 5px 12px;
+border-radius: 999px;
+background-color: #f4e6f8;
+color: #4C1D95;
+font-size: 0.72rem;
+font-weight: 800;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+margin-bottom: 14px;
+}
+.faq-fan-card h3 {
+font-size: 1.12rem;
+font-weight: 800;
+color: #0f172a;
+text-align: center;
+line-height: 1.35;
+letter-spacing: -0.01em;
+margin: 0 0 12px 0;
+}
+.faq-fan-card p {
+font-size: 0.92rem;
+font-weight: 400;
+color: #475569;
+line-height: 1.65;
+text-align: justify;
+text-justify: inter-word;
+hyphens: none;
+margin: 0;
+}
+/* =========================================================
+8. BOTTOM-TO-TOP SCROLL ANIMATIONS (ALL SECTIONS)
+========================================================= */
+.legacy-bento-section .section-tag,
+.legacy-bento-section .legacy-bento-heading,
+.legacy-bento-section .bento-story-card h3,
+.legacy-bento-section .bento-story-card p,
+.legacy-bento-section .bento-stat-card strong,
+.legacy-bento-section .bento-stat-card p,
+.legacy-bento-section .bento-quote-card p,
+.why-cards-section .section-tag,
+.why-cards-section h2,
+.why-cards-section .feature-highlight-card h3,
+.why-cards-section .feature-highlight-card p,
+.promise-highlights-section .promise-statement h2,
+.promise-highlights-section .promise-feature-row,
+.generation-split-section .section-tag,
+.generation-split-section h2,
+.generation-split-section p,
+.showcase-cards-section .section-tag,
+.showcase-cards-section h2,
+.showcase-cards-section .showcase-card .showcase-pill,
+.showcase-cards-section .showcase-card h3,
+.showcase-cards-section .showcase-card p,
+.showcase-cards-section .showcase-card .showcase-btn,
+.section .section-tag,
+.section h2,
+.section .card h3,
+.section .card p,
+.appointment-banner-section h2,
+.appointment-banner-section p,
+.appointment-banner-section .appointment-banner-btn,
+.faq-fan-section .section-tag,
+.faq-fan-section h2 {
+opacity: 0;
+transform: translateY(36px);
+transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.legacy-bento-section .section-tag.is-visible,
+.legacy-bento-section .legacy-bento-heading.is-visible,
+.legacy-bento-section .bento-story-card h3.is-visible,
+.legacy-bento-section .bento-story-card p.is-visible,
+.legacy-bento-section .bento-stat-card strong.is-visible,
+.legacy-bento-section .bento-stat-card p.is-visible,
+.legacy-bento-section .bento-quote-card p.is-visible,
+.why-cards-section .section-tag.is-visible,
+.why-cards-section h2.is-visible,
+.why-cards-section .feature-highlight-card h3.is-visible,
+.why-cards-section .feature-highlight-card p.is-visible,
+.promise-highlights-section .promise-statement h2.is-visible,
+.promise-highlights-section .promise-feature-row.is-visible,
+.generation-split-section .section-tag.is-visible,
+.generation-split-section h2.is-visible,
+.generation-split-section p.is-visible,
+.showcase-cards-section .section-tag.is-visible,
+.showcase-cards-section h2.is-visible,
+.showcase-cards-section .showcase-card .showcase-pill.is-visible,
+.showcase-cards-section .showcase-card h3.is-visible,
+.showcase-cards-section .showcase-card p.is-visible,
+.showcase-cards-section .showcase-card .showcase-btn.is-visible,
+.section .section-tag.is-visible,
+.section h2.is-visible,
+.section .card h3.is-visible,
+.section .card p.is-visible,
+.appointment-banner-section h2.is-visible,
+.appointment-banner-section p.is-visible,
+.appointment-banner-section .appointment-banner-btn.is-visible,
+.faq-fan-section .section-tag.is-visible,
+.faq-fan-section h2.is-visible {
+opacity: 1;
+transform: translateY(0);
+}
+/* Staggered Delays */
+.legacy-bento-section .legacy-bento-heading.is-visible,
+.why-cards-section h2.is-visible,
+.generation-split-section h2.is-visible,
+.showcase-cards-section h2.is-visible,
+.section h2.is-visible,
+.faq-fan-section h2.is-visible { transition-delay: 0.14s; }
+.legacy-bento-section .bento-story-card h3.is-visible,
+.why-cards-section .feature-highlight-card h3.is-visible,
+.showcase-cards-section .showcase-card h3.is-visible,
+.section .card h3.is-visible,
+.appointment-banner-section p.is-visible { transition-delay: 0.18s; }
+.legacy-bento-section .bento-story-card p:nth-of-type(1).is-visible,
+.generation-split-section p:nth-of-type(1).is-visible,
+.why-cards-section .feature-highlight-card p.is-visible,
+.showcase-cards-section .showcase-card p.is-visible,
+.section .card p.is-visible { transition-delay: 0.28s; }
+.legacy-bento-section .bento-story-card p:nth-of-type(2).is-visible,
+.generation-split-section p:nth-of-type(2).is-visible,
+.showcase-cards-section .showcase-card .showcase-btn.is-visible,
+.appointment-banner-section .appointment-banner-btn.is-visible { transition-delay: 0.38s; }
+.legacy-bento-section .bento-stat-card strong.is-visible { transition-delay: 0.2s; }
+.legacy-bento-section .bento-stat-card p.is-visible { transition-delay: 0.32s; }
+.legacy-bento-section .bento-quote-card p.is-visible { transition-delay: 0.28s; }
+.promise-highlights-section .promise-feature-row:nth-child(1).is-visible { transition-delay: 0.1s; }
+.promise-highlights-section .promise-feature-row:nth-child(2).is-visible { transition-delay: 0.22s; }
+.promise-highlights-section .promise-feature-row:nth-child(3).is-visible { transition-delay: 0.34s; }
+.promise-highlights-section .promise-feature-row:nth-child(4).is-visible { transition-delay: 0.46s; }
+
+
+
+
+/* =========================================================
+9. COMPLETE 6-BREAKPOINT RESPONSIVE SYSTEM (+ MICRO SUB-TIER)
+• Micro (<= 380px)        : iPhone SE, small Android phones
+• 1. xs (< 576px)         : Standard smartphones (portrait)
+• 2. sm (576px–767.98px)  : Large phones (landscape), small tablets
+• 3. md (768px–991.98px)  : iPad Mini, iPad Air, tablets (portrait)
+• 4. lg (992px–1199.98px) : iPad Pro, Nest Hub (1024px), small laptops
+• 5. xl (1200px–1399.98px): Standard 13"–15" laptops
+• 6. xxl (>= 1400px)      : Desktop monitors, 2K/4K wide screens
+========================================================= */
+/* Shared Mobile & Tablet Reordering (< 992px) */
+/* =========================================================
+   9. COMPLETE 6-BREAKPOINT RESPONSIVE SYSTEM (+ MICRO SUB-TIER)
+   ========================================================= */
+
+/* Shared Mobile & Tablet Reordering (< 992px) */
+@media (max-width: 991.98px) {
+  .generation-split-section .generation-split-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .generation-split-section .generation-content {
+    display: contents;
+  }
+
+  .generation-split-section .generation-content .section-tag {
+    order: 1;
+    width: 100%;
+    text-align: center;
+    margin-bottom: -8px;
+  }
+
+  .generation-split-section .generation-content h2 {
+    order: 2;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  .generation-split-section .generation-media {
+    order: 3;
+    width: 100%;
+    margin: 4px 0;
+  }
+
+  .generation-split-section .generation-content p {
+    order: 4;
+    width: 100%;
+  }
+}
+
+/* Stacked FAQ Deck on Mobile & Small Tablets (< 768px) */
+@media (max-width: 767.98px) {
+  .faq-fan-deck {
+    position: static;
+    height: auto;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+    .legacy-bento-section .section-tag,
+  .legacy-bento-heading,
+  .bento-story-card h3 {
+    text-align: center !important;
+  }
+  .faq-fan-card,
+  .faq-fan-card:nth-child(n),
+  .faq-fan-card:nth-child(n):hover,
+  .faq-fan-card:nth-child(n).is-active {
+    position: static;
+    width: 100%;
+    min-height: auto;
+    transform: none;
+    box-shadow: 0 6px 18px rgba(173, 86, 196, 0.08);
+  }
+}
+
+/* ---------------------------------------------------------
+   1. EXTRA SMALL SCREENS (xs: < 576px)
+   --------------------------------------------------------- */
+@media (max-width: 575.98px) {
+  .legacy-bento-section .container,
+  .promise-highlights-section .container,
+  .why-cards-section .container,
+  .generation-split-section .container,
+  .showcase-cards-section .container,
+  .section .container,
+  .appointment-banner-section .container,
+  .faq-fan-section .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .hero-img-banner { height: 260px; }
+  .hero-banner-bg { object-position: 82% center; }
+  .hero-banner-overlay { background: transparent !important; }
+  .hero-banner-text { max-width: 100%; }
+
+  section.spark-banner-strip,
+  .spark-banner-strip { height: 50px; }
+  .shatter-stage { padding: 0 16px; }
+  .shatter-title {
+    font-size: 1.2rem;
+    letter-spacing: 0.01em;
+    justify-content: center;
+    gap: 0.35em;
+  }
+
+  .legacy-bento-section { padding: 24px 0; }
+  .why-cards-section { padding-top: 20px; padding-bottom: 18px; }
+  .promise-highlights-section { padding-top: 18px; padding-bottom: 52px; }
+  .generation-split-section,
+  .showcase-cards-section,
+  .section { padding: 52px 0; }
+  .faq-fan-section { padding: 52px 0 68px; }
+
+  .legacy-bento-heading {
+    font-size: 1.55rem;
+    margin-bottom: 20px;
+  }
+
+  .why-cards-section .section-tag,
+  .why-cards-section h2,
+  .showcase-cards-section .section-tag,
+  .showcase-cards-section h2,
+  .section .section-tag,
+  .section h2 {
+    text-align: center;
+  }
+
+  .why-cards-section h2,
+  .generation-content h2,
+  .showcase-cards-section h2,
+  .section h2,
+  .faq-fan-section h2 {
+    font-size: 1.45rem;
+    margin-bottom: 26px;
+  }
+
+  .legacy-bento-grid,
+  .bento-bottom-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .bento-photo-card {
+    min-height: 310px;
+    border-radius: 18px;
+  }
+
+  .bento-photo-pill { padding: 12px 16px; }
+  .pill-metric strong { font-size: 1.15rem; }
+  .pill-metric span { font-size: 0.78rem; }
+
+  .bento-story-card,
+  .bento-stat-card,
+  .bento-quote-card {
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+
+  .why-cards-grid,
+  .showcase-grid-3,
+  .grid-8 {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .why-cards-section .feature-highlight-card {
+    padding: 24px 18px 26px;
+  }
+
+  .why-cards-section .feature-highlight-card h3 {
+    font-size: 1.05rem !important;
+  }
+
+  .promise-highlights-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 28px 20px;
+    border-radius: 16px;
+  }
+
+  .promise-statement { padding-left: 0; }
+  .promise-statement h2 {
+    font-size: 1.28rem;
+    line-height: 1.52;
+    max-width: 100%;
+  }
+
+  .promise-features-list { gap: 22px; }
+  .promise-feature-row { gap: 16px; }
+  .promise-duotone-icon svg { width: 38px; height: 38px; }
+  .promise-feature-row span { font-size: 0.96rem; }
+
+  .generation-media {
+    height: 240px;
+    border-radius: 16px;
+  }
+
+  .generation-content p {
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+
+  .showcase-card {
+    min-height: 340px;
+    padding: 20px 18px 0 18px;
+    border-radius: 20px;
+  }
+
+  .showcase-card-visual {
+    width: 58%;
+    height: 135px;
+    margin-top: 12px;
+  }
+
+  .appointment-banner-section { padding: 36px 0 56px; }
+  .appointment-banner-box {
+    padding: 44px 20px;
+    border-radius: 14px;
+  }
+
+  .appointment-banner-content h2 {
+    font-size: 1.45rem;
+    margin-bottom: 14px;
+  }
+
+  .appointment-banner-content p {
+    font-size: 0.96rem;
+    line-height: 1.65;
+    margin-bottom: 26px;
+  }
+
+  .appointment-banner-btn {
+    padding: 12px 28px;
+    font-size: 0.94rem;
+  }
+
+  .faq-fan-card {
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+}
+
+/* Micro Sub-Tier (<= 380px: iPhone SE & Small Android Phones) */
+@media (max-width: 380px) {
+  .hero-img-banner { height: 220px; }
+  .hero-banner-text h1 {
+    font-size: 1.65rem;
+    margin-bottom: 8px;
+  }
+  .hero-banner-sub {
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+
+  section.spark-banner-strip,
+  .spark-banner-strip { height: 44px; }
+  .shatter-title { font-size: 1.02rem; }
+  .legacy-bento-heading { font-size: 1.38rem; }
+
+  .bento-photo-pill {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .why-cards-section .feature-highlight-card h3 {
+    font-size: 0.96rem !important;
+  }
+
+  .showcase-card-visual {
+    width: 68%;
+    height: 120px;
+  }
+}
+
+/* ---------------------------------------------------------
+   2. SMALL SCREENS (sm: 576px – 767.98px)
+   --------------------------------------------------------- */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .legacy-bento-section .container,
+  .promise-highlights-section .container,
+  .why-cards-section .container,
+  .generation-split-section .container,
+  .showcase-cards-section .container,
+  .section .container,
+  .appointment-banner-section .container,
+  .faq-fan-section .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .hero-img-banner { height: 280px; }
+  .hero-banner-bg { object-position: 80% center; }
+  .hero-banner-overlay { background: transparent !important; }
+
+  section.spark-banner-strip,
+  .spark-banner-strip { height: 56px; }
+  .shatter-stage { padding: 0 24px; }
+  .shatter-title {
+    font-size: 1.48rem;
+    letter-spacing: 0.02em;
+  }
+
+  .legacy-bento-section { padding: 32px 0 28px; }
+  .why-cards-section { padding-top: 24px; padding-bottom: 22px; }
+  .promise-highlights-section { padding-top: 22px; padding-bottom: 60px; }
+  .generation-split-section,
+  .showcase-cards-section,
+  .section { padding: 60px 0; }
+  .faq-fan-section { padding: 60px 0 76px; }
+
+  .legacy-bento-grid,
+  .bento-bottom-row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .bento-photo-card { min-height: 360px; }
+
+  .why-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .why-cards-section .feature-highlight-card {
+    padding: 24px 16px 28px;
+  }
+
+  .why-cards-section .feature-highlight-card h3 {
+    font-size: 0.98rem !important;
+  }
+
+  .promise-highlights-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 36px 28px;
+  }
+
+  .promise-statement { padding-left: 0; }
+  .generation-media { height: 300px; }
+  .generation-content p { font-size: 1.04rem; }
+
+  .grid-8,
+  .showcase-grid-3 {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .appointment-banner-section { padding: 44px 0 68px; }
+  .appointment-banner-box { padding: 52px 28px; }
+}
+
+/* ---------------------------------------------------------
+   3. MEDIUM SCREENS (md: 768px – 991.98px)
+   --------------------------------------------------------- */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .legacy-bento-section .container,
+  .promise-highlights-section .container,
+  .why-cards-section .container,
+  .generation-split-section .container,
+  .showcase-cards-section .container,
+  .section .container,
+  .appointment-banner-section .container,
+  .faq-fan-section .container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .hero-img-banner { height: 310px; }
+  .hero-banner-bg { object-position: 74% center; }
+  .hero-banner-overlay { background: transparent !important; }
+  .hero-banner-text { max-width: 460px; }
+
+  section.spark-banner-strip,
+  .spark-banner-strip { height: 62px; }
+  .shatter-stage { padding: 0 32px; }
+  .shatter-title { font-size: 1.75rem; }
+
+  .legacy-bento-section { padding: 36px 0 32px; }
+  .why-cards-section { padding-top: 28px; padding-bottom: 24px; }
+  .promise-highlights-section { padding-top: 24px; padding-bottom: 68px; }
+  .generation-split-section,
+  .showcase-cards-section,
+  .section { padding: 68px 0; }
+  .faq-fan-section { padding: 68px 0 92px; }
+
+  .legacy-bento-grid { grid-template-columns: 1fr; }
+  .bento-photo-card { min-height: 400px; }
+
+  .why-cards-grid,
+  .grid-8,
+  .showcase-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  .why-cards-section .feature-highlight-card h3 {
+    font-size: 1.08rem !important;
+  }
+}
+

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /send-whatsapp.php
+Disallow: /admin.php
+
+Sitemap: https://premsdentalcare.in
